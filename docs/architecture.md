@@ -1,15 +1,30 @@
-# Архітектура ToolSafe, ЛР2
+# Архітектура SpinWatch
 
-`firmware/Core` містить startup, clock, pin AF і виклик scheduler; `Drivers` містить vendored CMSIS/STM32C0 HAL. `Platform/board.c` адаптує I2C1, ADC1 та UART queues до плати. `Platform/runtime.c` планує 20-мс IMU, 20-мс ADC, опитування PIR і UART. `Devices/mpu6050.c` знає регістри MPU та `SensorBus` callbacks, але не HAL. `App` містить калібрування, режими, пороги й події та не включає заголовків MCU. Component diagram: `lab2/figures/components.png`.
+Watch містить нуль гіроскопа, стан сесії, зафіксовану межу та два кільцевих журнали. App отримує знакову швидкість у mdps і час MCU в ms, не включає HAL або Platform. Devices читає тільки гіроскоп Z через SensorBus callbacks.
 
-У board.c використано апаратний I2C1 з AUTOEND: STOP між записом register pointer і читанням, ACK усіх байтів, master NACK останнього. Повні записи CR2 і паузи 120 мкс після START/TX/STOP усувають спостережену гонку моделі; deadline 10 мс обмежує транзакцію. Це адаптація моделі, яка потребує повторного вимірювання на фізичному MCU. При NACK/timeout очищуються flags/CR2, за потреби PE; повтор ініціалізації не частіше одного разу на 1 с. Інші канали продовжують роботу. Таймаути обчислюються unsigned subtraction, з перевіркою wraparound у tests.
+```mermaid
+graph LR
+ Core[Core та HAL] --> Board[Platform board]
+ Runtime[Platform runtime] --> Board
+ Runtime --> Gyro[Devices gyro_z]
+ Runtime --> Watch[App watch]
+ Gyro --> Bus[SensorBus callbacks]
+ Board --> Bus
+ Watch --> History[RAM: 64 епізоди та 8 сесій]
+```
 
-UART RX IRQ ring256, TX IRQ ring2048, критичні секції відновлюють попередній PRIMASK. Парсер приймає до 80 символів; NUL, надмірну довжину або RX overflow відкидає до кінця рядка. Самоперевірка `selftest` виконує реальні операції MPU; `status` видає валідність усіх трьох сенсорів. ADC wrapper виставляє PA4 до HAL_ADC_Start та опускає після HAL_ADC_Stop. Після відмови ADC наступна ініціалізація через 1 с; фільтр вимагає п'яти нових вибірок. LED: помилка 200 мс, тривога стала HIGH, норма heartbeat 1 с.
+Стани idle, zeroing, observing, fault. Start перевіряє пристрої, фіксує ADC, починає 100 відліків нуля. Розмах понад 5000 mdps відхиляє калібровку. Stop у zeroing скасовує її, в observing закриває епізод і сесію. Після відмови потрібний новий start.
 
-Режими: guard / issue. Калібрування: 100 (2 с) вибірок, обмеження розкиду та векторної швидкості. Правила: зміна модуля прискорення >0,8 g, швидкість >30°/с; світло 15%/10%, PIR інформаційний. Пороги не доводять факт злому або пошкодження. Перехід до охорони й ACK перевіряють здоров'я датчиків, фон і quiet interval.
+Вхід потребує трьох |ω| > L, вихід п'яти |ω| < 0,9L. Початок є часом третього відліку. Пік рахується від підтвердженого початку, включно з вихідними відліками. Рівні піки зберігають перший знак. Зміна знака не закриває епізод. Інтервал понад 20 ms скидає підтвердження і позначає gaps. Вік понад 50 ms завершує сесію як invalid.
 
-`make test` перевіряє dependency boundaries, checksum vendor ADC і 5 assert-based suites. `make sanitize` додає ASan/UBSan. `make test-linux` та `make coverage` працюють у Docker. Fake шини перевіряє ID, порядок п'яти config writes, усі помилки й незмінність останнього sample при відмові; captured fixture походить із власного VCD, hash/time у `tests/fixtures/mpu-captured.json`. assert дає простий незалежний запуск, але немає автоматичної mock generation та деталізованого runner framework.
+Runtime обслуговує кнопку з debounce 30 ms, MPU кожні 10 ms, ADC кожні 50 ms, UART та порційний export. Export копіює 64 епізоди й 8 підсумків у сталий знімок та надсилає один рядок за прохід за запасу TX. ISR лише приймає і передає байти. Переповнення видимі.
 
-Coverage gate: portable App+Devices ≥85% lines і ≥70% branches taken. Board/HAL не входять у ці відсотки. Runtime тестується з fake Board/clock/UART окремо, signal-level інтеграція перевірена Wokwi/VCD. Версії HAL/CMSIS базової ЛР1 збережені; додані ADC/ADCEx/LL_ADC STM32C0 HAL v1.0.1 перевіряються за `lab2/adc-vendor-manifest.json`. Вендорські файли не редагуються. Docker base pinned digest; конкретні версії компілятора зафіксовано в Dockerfile. CI запускає build/test-linux/coverage для branch/PR, checkout pinned commit.
+HAL/CMSIS і Core походять зі збереженого SP-Boilerplate. Board зберігає існуючі обмежений I2C AUTOEND-адаптер, ADC та UART rings. Це спільна інфраструктура попередньої версії. App і Devices реалізовані для SpinWatch. Джерела шаблона наведено в boilerplate-README.md, ліцензії в Drivers.
 
-Відтворення захвату: `make build`, Wokwi Start Simulator, `selftest`, `imuaddr 0x69`, через 2 с `imuaddr 0x68`, калібрування за правилами профілю. `docs/captures/manifest.json` зберігає канали, джерела, offsets і sample rates. Для ADC/PIR використовуються цифрові markers; вони не вимірюють аналогову точність. Повні VCD стиснені без втрат, короткі VCD/SR/PVS відкриваються без переконвертації. `sigrok-cli` і `tools/analyze_vcd.py` дають незалежні текстові декоди. RFC2217 collector потребує pyserial3.5; його host monotonic clock не дорівнює часу MCU під час паузи Wokwi.
+## Наступні лабораторні
+
+RAM втрачається після reset. UART-файл на ПК не є сховищем MCU. Для FR-12 обрано напрям зовнішньої SPI NOR. Резерв PB3/PB4/PB5 і PA8 CS зберігає LED PA5, I2C PB8/PB9, ADC PA0, кнопку PA1. До додавання носія треба перевірити AF, модель запису/стирання, commit marker, CRC, reset та обрив. Схема ЛР2 потребуватиме цього розширення.
+
+C031C6 має 32 KiB flash і 12 KiB RAM. Секції size не вимірюють максимальний стек. Для ЛР3 кандидат TIM3 та PA6/PA7 probes, ще не перевірені в Wokwi. Поточний HAL tick достатній для правил ms. Unsigned різниці часу підтримують wrap за інтервалів менше 2^31 ms.
+
+FreeRTOS потребуватиме одного власника I2C, одного власника Watch та обмежених черг. Достатність пам'яті для ядра й окремих стеків ще не доведена. ЛР3 окремо потребує S1/S2/S3, 30+ повторень реакції, годину S2, вимірювання стека і flash-сценарій. ЛР4 буде FreeRTOS, методичок ЛР4–6 немає.
