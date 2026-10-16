@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "author": "ToolSafe",
+  "author": "SpinWatch",
   "editor": "wokwi",
   "parts": [
     {
@@ -17,24 +17,6 @@
       "left": 290,
       "attrs": {
         "accelZ": "1"
-      }
-    },
-    {
-      "type": "wokwi-pir-motion-sensor",
-      "id": "pir",
-      "top": 200,
-      "left": 290,
-      "attrs": {
-        "delayTime": "5"
-      }
-    },
-    {
-      "type": "wokwi-photoresistor-sensor",
-      "id": "ldr",
-      "top": 60,
-      "left": 290,
-      "attrs": {
-        "lux": "10"
       }
     },
     {
@@ -61,9 +43,28 @@
       "top": -100,
       "left": 520,
       "attrs": {
-        "channelNames": "SCL,SDA,UART_TX,PIR,ADC_MARK,LED,UART_RX",
+        "channelNames": "SCL,SDA,UART_TX,BUTTON,ADC_MARK,LED,UART_RX",
         "bufferSize": "4000000",
         "triggerMode": "off"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "button",
+      "top": 200,
+      "left": 290,
+      "attrs": {
+        "color": "blue",
+        "bounce": "1"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "limit",
+      "top": 60,
+      "left": 290,
+      "attrs": {
+        "value": "0"
       }
     }
   ],
@@ -89,30 +90,6 @@
     [
       "nucleo:GND.1",
       "imu:GND",
-      "black",
-      []
-    ],
-    [
-      "nucleo:5V.1",
-      "pir:VCC",
-      "red",
-      []
-    ],
-    [
-      "nucleo:GND.1",
-      "pir:GND",
-      "black",
-      []
-    ],
-    [
-      "nucleo:3V3.1",
-      "ldr:VCC",
-      "red",
-      []
-    ],
-    [
-      "nucleo:GND.1",
-      "ldr:GND",
       "black",
       []
     ],
@@ -156,18 +133,6 @@
       "r2:2",
       "imu:SDA",
       "blue",
-      []
-    ],
-    [
-      "pir:OUT",
-      "nucleo:PA1",
-      "orange",
-      []
-    ],
-    [
-      "ldr:AO",
-      "nucleo:PA0",
-      "purple",
       []
     ],
     [
@@ -216,6 +181,36 @@
       "nucleo:PA3",
       "logic:D6",
       "gray",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "button:1.l",
+      "red",
+      []
+    ],
+    [
+      "button:2.l",
+      "nucleo:PA1",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "limit:VCC",
+      "red",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "limit:GND",
+      "black",
+      []
+    ],
+    [
+      "limit:SIG",
+      "nucleo:PA0",
+      "purple",
       []
     ]
   ],
