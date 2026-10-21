@@ -1,7 +1,7 @@
-name: ToolSafe verification
+name: SpinWatch verification
 on:
   push:
-    branches: [main, feature/lab-2]
+    branches: [main, feature/spinwatch-rewrite]
   pull_request:
     branches: [main]
 permissions:

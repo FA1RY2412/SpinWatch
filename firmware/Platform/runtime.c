@@ -1,119 +1,161 @@
 #include "runtime.h"
 #include "board.h"
+#include "watch.h"
 #include "main.h"
-#include "app.h"
-#include "profile.h"
 #include <stdio.h>
 #include <string.h>
+#ifndef BUILD_REV
+#define BUILD_REV "working"
+#endif
 #ifdef RUNTIME_TEST_PRINTF
 int runtime_test_printf(const char *, ...);
-#define runtime_printf runtime_test_printf
+#define out runtime_test_printf
 #else
-#define runtime_printf printf
+#define out printf
 #endif
-static Mpu6050 imu;
-static bool ready;
-static uint32_t last_imu, last_adc, last_status, last_retry;
-static App app;
-static uint16_t light;
-static char command[80];
-static unsigned command_length;
-static bool drop_line;
-static uint32_t tx_overflow_events;
-
-static void event(void *context, uint32_t sequence, uint32_t time,
-                  const char *source, const char *name, const char *level, int32_t value) {
-    const App *state = context;
-    runtime_printf("seq=%lu time_ms=%lu mode=%s src=%s event=%s level=%s value=%ld\r\n",
-           (unsigned long)sequence, (unsigned long)time, app_mode_name(state),
-           source, name, level, (long)value);
+static Watch watch;
+static History snapshot;
+static GyroZ gyro;
+static Button button;
+static uint16_t adc_raw;
+static bool adc_ok, gyro_ok, dropping, exporting;
+static uint32_t last_sample, last_adc, last_status, rx_losses, tx_losses;
+static unsigned export_episode, export_session, line_length;
+static char line[64];
+static const char *state_name(void) {
+    static const char *const names[] = {"idle", "zeroing", "observing", "fault"};
+    return names[watch.state];
 }
-static void execute(const char *line, uint32_t now) {
-    app.now = now;
-    if (!strcmp(line, "imuaddr 0x68") || !strcmp(line, "imuaddr 0x69")) {
-        imu.address = line[11] == '8' ? 0x68 : 0x69;
-        ready = false; last_retry = now - 1000u;
-        app_fault(&app, true, true, now);
-        app_emit(&app, "CMD", "address_changed", "INFO", imu.address);
+static void status(uint32_t now) {
+    out("status ms=%lu state=%s adc=%u adc_ok=%u gyro_ok=%u limit=%ld zero=%ld speed=%ld active=%u episodes=%u sessions=%u overwritten=%lu,%lu rx=%lu tx=%lu reason=%u\r\n",
+        (unsigned long)now, state_name(), adc_raw, adc_ok, gyro_ok,
+        (long)watch.limit_mdps, (long)watch.zero_mdps, (long)watch.speed_mdps,
+        watch.episode_active, watch.history.episode_count, watch.history.session_count,
+        (unsigned long)watch.history.episodes_overwritten, (unsigned long)watch.history.sessions_overwritten,
+        (unsigned long)rx_losses, (unsigned long)tx_losses, watch.last_reason);
+}
+static void start(uint32_t now) {
+    if (watch.state == WATCH_ZEROING || watch.state == WATCH_OBSERVING) {
+        out("error start state\r\n"); return;
+    }
+    adc_ok = board_read_limit(&adc_raw);
+    BusResult result = gyro_z_init(&gyro); gyro_ok = result == BUS_OK;
+    if (!adc_ok || !gyro_ok) {
+        watch_fail(&watch, END_SENSOR, now);
+        out("error start device bus=%u adc_ok=%u\r\n", result, adc_ok); return;
+    }
+    now = HAL_GetTick();
+    (void)watch_start(&watch, adc_raw, now);
+    last_sample = now;
+    out("zeroing ms=%lu limit_mdps=%ld\r\n", (unsigned long)now, (long)watch.limit_mdps);
+}
+static void stop(uint32_t now) {
+    out(watch_stop(&watch, now) ? "ok stop\r\n" : "error stop state\r\n");
+}
+static void command(uint32_t now) {
+    if (!strcmp(line, "start")) start(now);
+    else if (!strcmp(line, "stop")) stop(now);
+    else if (!strcmp(line, "status")) status(now);
+    else if (!strcmp(line, "export")) {
+        if (exporting) out("error export busy\r\n");
+        else {
+            snapshot = watch.history;
+            exporting = true; export_episode = export_session = 0;
+            out("export begin episodes=%u sessions=%u overwritten=%lu,%lu volatile=1\r\n",
+                snapshot.episode_count, snapshot.session_count,
+                (unsigned long)snapshot.episodes_overwritten, (unsigned long)snapshot.sessions_overwritten);
+        }
     } else if (!strcmp(line, "selftest")) {
-        ImuSample sample;
-        BusResult result = mpu6050_init(&imu);
-        if (result == BUS_OK) result = mpu6050_read(&imu, &sample);
-        app_emit(&app, "IMU", result == BUS_OK ? "selftest_pass" : "selftest_failed",
-                 result == BUS_OK ? "INFO" : "ERROR", result);
-        if (result != BUS_OK) {
-            ready = false; last_retry = now;
-            app_fault(&app, true, true, now);
-        }
-    } else {
-        (void)app_command(&app, line, now);
-    }
+        BusResult result = gyro_z_init(&gyro); gyro_ok = result == BUS_OK;
+        adc_ok = board_read_limit(&adc_raw);
+        out("selftest gyro=%u address=0x%02x adc_ok=%u raw=%u button=%u\r\n",
+            result, gyro.address, adc_ok, adc_raw, board_button());
+        if (!gyro_ok || !adc_ok) watch_fail(&watch, END_SENSOR, HAL_GetTick());
+    } else if (!strcmp(line, "imuaddr 0x68") || !strcmp(line, "imuaddr 0x69")) {
+        watch_fail(&watch, END_SENSOR, now);
+        gyro.address = line[11] == '9' ? 0x69 : 0x68;
+        BusResult result = gyro_z_init(&gyro); gyro_ok = result == BUS_OK;
+        out("probe address=0x%02x bus=%u\r\n", gyro.address, result);
+    } else out("error command\r\n");
 }
-static void receive_commands(uint32_t now) {
-    if (board_rx_overflow()) {
-        drop_line = true; command_length = 0;
-        app.now = now; app_emit(&app, "UART", "rx_overflow", "ERROR", 0);
-    }
-    for (unsigned budget = 0; budget < 128; ++budget) {
-        int ch = board_get_char();
-        if (ch < 0) break;
-        if (ch == '\r' || ch == '\n') {
-            if (drop_line) {
-                app.now = now; app_emit(&app, "UART", "invalid_line", "ERROR", 0);
-            } else if (command_length) {
-                command[command_length] = 0;
-                execute(command, now);
-            }
-            command_length = 0; drop_line = false;
-        } else if (!drop_line) {
-            if (!ch || command_length == sizeof(command) - 1) {
-                drop_line = true; command_length = 0;
-            } else command[command_length++] = (char)ch;
-        }
-    }
+static void export_step(void) {
+    if (!exporting || board_tx_free() < 384u) return;
+    if (export_episode < snapshot.episode_count) {
+        const Episode *e = history_episode(&snapshot, export_episode++);
+        out("episode session=%lu start=%lu duration=%lu peak_mdps=%ld reason=%u\r\n",
+            (unsigned long)e->session, (unsigned long)e->start_ms,
+            (unsigned long)e->duration_ms, (long)e->peak_mdps, e->reason);
+    } else if (export_session < snapshot.session_count) {
+        const Session *s = history_session(&snapshot, export_session++);
+        out("session id=%lu start=%lu duration=%lu peak_mdps=%ld gaps=%lu episodes=%lu reason=%u\r\n",
+            (unsigned long)s->id, (unsigned long)s->start_ms, (unsigned long)s->duration_ms,
+            (long)s->peak_mdps, (unsigned long)s->gaps, (unsigned long)s->episodes, s->reason);
+    } else { out("export end\r\n"); exporting = false; }
 }
 void runtime_init(void) {
-    board_init();
-    imu = (Mpu6050){board_sensor_bus(), 0x68};
-    app_init(&app, PROJECT_KIND, event, &app);
-    last_retry = HAL_GetTick() - 1000u;
-    runtime_printf("project=%s sensors=MPU6050,PIR,LDR units=mg,mdps,adc commands=status,selftest,calibrate,mode,ack\r\n", PROJECT_NAME);
+    watch_init(&watch); button = (Button){0};
+    line_length = export_episode = export_session = 0;
+    dropping = exporting = false; rx_losses = tx_losses = 0;
+    board_init(); gyro = (GyroZ){board_sensor_bus(), 0x68};
+    gyro_ok = gyro_z_init(&gyro) == BUS_OK;
+    adc_ok = board_read_limit(&adc_raw);
+    last_sample = last_adc = last_status = HAL_GetTick();
+    board_led(false);
+    out("SpinWatch build=%s ready volatile_history=1\r\n", BUILD_REV);
+    out("selftest gyro_ok=%u adc_ok=%u raw=%u button=%u\r\n", gyro_ok, adc_ok, adc_raw, board_button());
 }
 void runtime_poll(void) {
     uint32_t now = HAL_GetTick();
-    receive_commands(now);
-    app_pir(&app, board_motion(), now);
-    if (!ready && (uint32_t)(now - last_retry) >= 1000u) {
-        last_retry = now;
-        BusResult result = mpu6050_init(&imu);
-        ready = result == BUS_OK;
-        app_fault(&app, true, !ready, now);
-        if (ready) { app.now = now; app_emit(&app, "IMU", "whoami_0x68", "INFO", 0x68); }
+    if (board_rx_overflow()) {
+        ++rx_losses; line_length = 0; dropping = true;
+        watch_fail(&watch, END_RX, now);
+        out("error rx_overflow\r\n");
     }
-    if (ready && (uint32_t)(now - last_imu) >= IMU_PERIOD_MS) {
-        last_imu = now;
-        ImuSample sample;
-        if (mpu6050_read(&imu, &sample) == BUS_OK) app_imu(&app, &sample, HAL_GetTick());
-        else { ready = false; last_retry = now; app_fault(&app, true, true, HAL_GetTick()); }
+    /* Bound RX work so a continuous sender cannot monopolize the loop. */
+    for (unsigned i = 0; i < 32u; ++i) {
+        int c = board_get_char(); if (c < 0) break;
+        if (c == '\r') continue;
+        if (c == '\n') {
+            if (!dropping && line_length) { line[line_length] = 0; command(HAL_GetTick()); }
+            dropping = false; line_length = 0;
+        } else if (!dropping) {
+            if (line_length + 1u >= sizeof(line)) {
+                dropping = true; line_length = 0; ++rx_losses;
+                watch_fail(&watch, END_RX, HAL_GetTick()); out("error line_overflow\r\n");
+            } else line[line_length++] = (char)c;
+        }
     }
     now = HAL_GetTick();
-    uint32_t adc_period = app.adc_fault ? 1000u : ADC_PERIOD_MS;
-    if ((uint32_t)(now - last_adc) >= adc_period) {
-        last_adc = now;
-        bool ok = board_read_light(&light);
-        app_fault(&app, false, !ok, HAL_GetTick());
-        if (ok) app_light(&app, light, HAL_GetTick());
+    if (button_step(&button, board_button(), now)) {
+        if (watch.state == WATCH_OBSERVING || watch.state == WATCH_ZEROING) stop(now);
+        else start(now);
     }
-    if (board_tx_overflow()) ++tx_overflow_events;
-    if ((uint32_t)(now - last_status) >= 1000u) {
-        last_status = now;
-        runtime_printf("time_ms=%lu mode=%s imu=%s ax_mg=%ld ay_mg=%ld az_mg=%ld gx_mdps=%ld gy_mdps=%ld gz_mdps=%ld light_raw=%u light_valid=%u pir=%u baseline=%u,%u cal=%u alarm=%u tx_overflow_events=%lu\r\n",
-               (unsigned long)now, app_mode_name(&app), ready ? "valid" : "invalid",
-               (long)app.latest.accel_mg[0], (long)app.latest.accel_mg[1], (long)app.latest.accel_mg[2],
-               (long)app.latest.gyro_mdps[0], (long)app.latest.gyro_mdps[1], (long)app.latest.gyro_mdps[2],
-               light, !app.adc_fault && app.light_ready, app.pir, app.base_valid[0], app.base_valid[1],
-               app.calibrating, app.alarm, (unsigned long)tx_overflow_events);
+    now = HAL_GetTick(); watch_tick(&watch, now);
+    if ((uint32_t)(now - last_sample) >= 10u && gyro_ok) {
+        last_sample = now; int32_t raw = 0;
+        BusResult result = gyro_z_read(&gyro, &raw);
+        now = HAL_GetTick();
+        if (result != BUS_OK) {
+            gyro_ok = false; watch_fail(&watch, END_SENSOR, now);
+            out("error gyro bus=%u ms=%lu\r\n", result, (unsigned long)now);
+        } else {
+            WatchState before = watch.state;
+            bool active = watch.episode_active;
+            watch_sample(&watch, raw, now);
+            if (before != watch.state) out("state ms=%lu value=%s zero=%ld reason=%u\r\n",
+                (unsigned long)now, state_name(), (long)watch.zero_mdps, watch.last_reason);
+            if (active != watch.episode_active) out("episode_edge ms=%lu active=%u speed=%ld\r\n",
+                (unsigned long)now, watch.episode_active, (long)watch.speed_mdps);
+        }
     }
-    bool fault = app.imu_fault || app.adc_fault;
-    board_led(fault ? ((now / 200u) % 2u) != 0 : app.alarm || ((now / 1000u) % 2u) != 0);
+    if ((uint32_t)(now - last_adc) >= 50u) {
+        last_adc = now; adc_ok = board_read_limit(&adc_raw);
+        if (!adc_ok) watch_fail(&watch, END_SENSOR, HAL_GetTick());
+    }
+    if (board_tx_overflow()) { ++tx_losses; watch_fail(&watch, END_TX, HAL_GetTick()); }
+    if ((uint32_t)(now - last_status) >= 1000u && board_tx_free() > 512u) {
+        last_status = now; status(now);
+    }
+    export_step();
+    board_led(watch.episode_active);
 }

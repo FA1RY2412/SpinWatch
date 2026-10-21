@@ -1,4 +1,4 @@
-IMAGE ?= toolsafe-build:lab2
+IMAGE ?= spinwatch-build:lab2
 
 .PHONY: image build clean
 
