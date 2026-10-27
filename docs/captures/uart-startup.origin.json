@@ -1,7 +1,0 @@
-{
-  "source": "acceptance.vcd",
-  "source_sha256": "6b01ef32f8db50ff3a024072ccdf3efa8e54c9b755de8343fb430db9577efb87",
-  "start_ns": 4788225,
-  "end_ns": 12938225,
-  "output_sha256": "20c76064c757ef310ad26b7b421a9be55b6605eb6dfcfe18112151d4bffb45b8"
-}

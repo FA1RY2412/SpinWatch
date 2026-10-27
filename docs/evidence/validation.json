@@ -1,0 +1,123 @@
+{
+  "started_at": "2026-10-27T10:39:08.048997+02:00",
+  "source_id": "3fdb2a50ad0a8382cff168dc2e420d14cf6f59795ffff89f2fdd8465f6f63b8f",
+  "commands": [
+    {
+      "name": "host-macos",
+      "argv": [
+        "make",
+        "test",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "ended_at": "2026-10-27T10:39:08.380929+02:00"
+    },
+    {
+      "name": "host-linux",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "-v",
+        "${PROJECT}:/workspace",
+        "-w",
+        "/workspace",
+        "--user",
+        "501:20",
+        "spinwatch-build:lab2",
+        "make",
+        "test",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "ended_at": "2026-10-27T10:39:09.020081+02:00"
+    },
+    {
+      "name": "coverage",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "-v",
+        "${PROJECT}:/workspace",
+        "-w",
+        "/workspace",
+        "--user",
+        "501:20",
+        "spinwatch-build:lab2",
+        "python3",
+        "tools/coverage.py"
+      ],
+      "exit_code": 0,
+      "ended_at": "2026-10-27T10:39:09.424597+02:00"
+    },
+    {
+      "name": "build-1",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "-v",
+        "${PROJECT}:/workspace",
+        "-w",
+        "/workspace",
+        "--user",
+        "501:20",
+        "spinwatch-build:lab2",
+        "make",
+        "-C",
+        "firmware",
+        "clean",
+        "all"
+      ],
+      "exit_code": 0,
+      "ended_at": "2026-10-27T10:39:14.789099+02:00"
+    },
+    {
+      "name": "build-2",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "-v",
+        "${PROJECT}:/workspace",
+        "-w",
+        "/workspace",
+        "--user",
+        "501:20",
+        "spinwatch-build:lab2",
+        "make",
+        "-C",
+        "firmware",
+        "clean",
+        "all"
+      ],
+      "exit_code": 0,
+      "ended_at": "2026-10-27T10:39:20.490366+02:00"
+    }
+  ],
+  "results": {
+    "build-1": {
+      "firmware.elf": "d9a30ce81a06601812490774ed2f16192c161701a3a8cb1cbfe0e08c18c8f2a8",
+      "firmware.hex": "e7138c7eddb1a76737185004c03d0e0338671a5979a586da8446e13156851340",
+      "firmware.bin": "cf36133e6d33f28b8503a6a0e08b556ab136d6d66c830c4af242adda19934902"
+    },
+    "build-2": {
+      "firmware.elf": "d9a30ce81a06601812490774ed2f16192c161701a3a8cb1cbfe0e08c18c8f2a8",
+      "firmware.hex": "e7138c7eddb1a76737185004c03d0e0338671a5979a586da8446e13156851340",
+      "firmware.bin": "cf36133e6d33f28b8503a6a0e08b556ab136d6d66c830c4af242adda19934902"
+    }
+  },
+  "reproducible": true,
+  "image": "sha256:fec83b1a8923cd7f1ecb6bc0fff91ddbcc51d09eda1e15a9d607fa2376acd100",
+  "path_policy": "Docker bind source is shown as ${PROJECT}; raw invocation retained locally. Container output is unedited.",
+  "simulation": {
+    "passed": false,
+    "vscode": "Your Wokwi license has expired",
+    "cli": "Missing WOKWI_CLI_TOKEN",
+    "new_captures": false,
+    "pulseview": false,
+    "captured_fixture": false
+  },
+  "code_commit": "a01dcee"
+}

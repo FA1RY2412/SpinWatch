@@ -149,7 +149,7 @@ def analyze(source, output, windows):
             'transactions': transactions}
     for name in ('UART_TX', 'UART_RX'):
         data[name] = uart(traces[name])
-    for name in ('PIR', 'ADC_MARK', 'LED'):
+    for name in ('BUTTON', 'ADC_MARK', 'LED'):
         data[name+'_pulses'] = pulses(traces[name])
     rising = [t for t, v in zip(*traces['SCL']) if v]
     periods = [b-a for a, b in zip(rising, rising[1:]) if 1000 < b-a < 20000]
