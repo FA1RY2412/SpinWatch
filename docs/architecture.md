@@ -2,16 +2,14 @@
 
 Watch містить нуль гіроскопа, стан сесії, зафіксовану межу та два кільцевих журнали. App отримує знакову швидкість у mdps і час MCU в ms, не включає HAL або Platform. Devices читає тільки гіроскоп Z через SensorBus callbacks.
 
-```mermaid
-graph LR
- Core[Core та HAL] --> Board[Platform board]
- Runtime[Platform runtime] --> Board
- Runtime --> Gyro[Devices gyro_z]
- Runtime --> Watch[App watch]
- Gyro --> Bus[SensorBus callbacks]
- Board --> Bus
- Watch --> History[RAM: 64 епізоди та 8 сесій]
-```
+![Робочі компоненти SpinWatch](figures/components.svg)
+
+[Редагований граф](figures/components.flowcraft.json) · [PNG](figures/components.png) · [PDF](figures/components.pdf) · [Перевірка геометрії](figures/components.validation.json).
+
+Схему створено через Flowcraft як напрямлений граф залежностей робочих модулів, без нотації станів або твердження про UML. Суцільна стрілка йде від викликача до постачальника функції; пунктир показує виклик I²C через callbacks SensorBus, а не include Platform у Devices. Контракт SensorBus визначено в gyro_z.h; board_sensor_bus надає реалізацію. Runtime отримує час через HAL_GetTick. Історія RAM є частиною Watch, не окремою задачею чи носієм.
+
+Core/main.c спочатку ініціалізує HAL і периферію, потім викликає runtime_init та runtime_poll; __io_putchar передає символи в board_put_char. Ці стартові й службові зв'язки описані тут окремо від графа робочих модулів. На схемі немає початкових або кінцевих станів. Перевірка Flowcraft не виявила накладань чи перетинів; попередження про компактність перевірено в готовому PDF.
+
 
 Стани idle, zeroing, observing, fault. Start перевіряє пристрої, фіксує ADC, починає 100 відліків нуля. Розмах понад 5000 mdps відхиляє калібровку. Stop у zeroing скасовує її, в observing закриває епізод і сесію. Після відмови потрібний новий start.
 
