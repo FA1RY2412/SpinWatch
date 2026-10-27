@@ -2,9 +2,9 @@ CC ?= cc
 BUILD ?= build/$(shell uname -s)-$(shell uname -m)
 CFLAGS ?= -std=c11 -O0 -g -Wall -Wextra -Werror
 CPPFLAGS = -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes
-HEADERS = $(wildcard ../firmware/App/*.h ../firmware/Devices/*.h ../firmware/Platform/*.h fakes/*.h)
+HEADERS = $(wildcard ../firmware/App/*.h ../firmware/Devices/*.h ../firmware/Platform/*.h fakes/*.h fixtures/*.inc)
 SOURCES = ../firmware/App/watch.c ../firmware/Devices/gyro_z.c
-SUITES = test_watch test_gyro test_runtime
+SUITES = test_watch test_gyro test_runtime test_capture
 .PHONY: test sanitize clean
 test: $(SUITES:%=$(BUILD)/%)
 	@set -e; for suite in $(SUITES); do ./$(BUILD)/$$suite; done

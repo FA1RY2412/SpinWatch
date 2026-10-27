@@ -111,7 +111,8 @@
   "reproducible": true,
   "image": "sha256:fec83b1a8923cd7f1ecb6bc0fff91ddbcc51d09eda1e15a9d607fa2376acd100",
   "path_policy": "Docker bind source is shown as ${PROJECT}; raw invocation retained locally. Container output is unedited.",
-  "simulation": {
+  "code_commit": "a01dcee",
+  "previous_simulation_attempt": {
     "passed": false,
     "vscode": "Your Wokwi license has expired",
     "cli": "Missing WOKWI_CLI_TOKEN",
@@ -119,5 +120,17 @@
     "pulseview": false,
     "captured_fixture": false
   },
-  "code_commit": "a01dcee"
+  "simulation": {
+    "passed": true,
+    "vscode": "Real SpinWatch run with existing active license, no trial or global changes",
+    "new_captures": true,
+    "pulseview": true,
+    "captured_fixture": true,
+    "source_manifest": "../captures/firmware.json",
+    "analysis": "../captures/analysis.json",
+    "host_recheck": "integration-validation.json",
+    "scope": "Functional model run with paused UI input changes; not a continuous wall-clock or S3 benchmark",
+    "diagnostic_limit": "imuaddr invalidates session before address probe; address NACK is real, spontaneous disconnection was not tested",
+    "video_recorded": false
+  }
 }

@@ -51,11 +51,11 @@ def at(trace, time):
     return values[index]
 
 
-def uart(trace, baud=115200):
+def uart(trace, capture_end, baud=115200):
     bit = 1e9 / baud
     result, until, previous = [], -1, 1
     for time, value in zip(*trace):
-        if previous and not value and time >= until and time + 10 * bit <= trace[0][-1]:
+        if previous and not value and time >= until and time + 10 * bit <= capture_end:
             if at(trace, time + .5 * bit) == 0 and at(trace, time + 9.5 * bit) == 1:
                 byte = sum(at(trace, time + (1.5 + index) * bit) << index for index in range(8))
                 result.append({'time_ns': time, 'byte': byte})
@@ -148,7 +148,7 @@ def analyze(source, output, windows):
             'end_ns': end, 'transitions': {name: len(trace[0]) for name, trace in traces.items()},
             'transactions': transactions}
     for name in ('UART_TX', 'UART_RX'):
-        data[name] = uart(traces[name])
+        data[name] = uart(traces[name], end)
     for name in ('BUTTON', 'ADC_MARK', 'LED'):
         data[name+'_pulses'] = pulses(traces[name])
     rising = [t for t, v in zip(*traces['SCL']) if v]

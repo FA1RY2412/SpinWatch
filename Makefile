@@ -16,6 +16,7 @@ clean:
 .PHONY: check test sanitize coverage test-linux
 check:
 	python3 tools/check_project.py
+	python3 tools/capture_fixture.py --check
 test: check
 	$(MAKE) -C tests test
 sanitize: check

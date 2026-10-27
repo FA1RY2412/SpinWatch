@@ -18,7 +18,7 @@ gcov = os.environ.get('GCOV', 'gcov')
 flags = ['-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror']
 includes = [f'-I{root / part}' for part in ['firmware/Devices', 'firmware/App', 'firmware/Platform', 'tests/fakes']]
 portable = ['firmware/Devices/gyro_z.c', 'firmware/App/watch.c']
-suites = ['test_gyro', 'test_watch', 'test_runtime']
+suites = ['test_gyro', 'test_watch', 'test_runtime', 'test_capture']
 objects = []
 instrumented = []
 for relative in portable + ['firmware/Platform/runtime.c']:
