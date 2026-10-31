@@ -1,0 +1,267 @@
+{
+  "groups": 57,
+  "threshold_s": 0.2,
+  "inside_vcd_marker_series": 31,
+  "events": [
+    {
+      "pa1_s": 209.5,
+      "pa7_s": 209.530492775,
+      "group_start_s": 209.370198675,
+      "group_end_s": 209.977943875,
+      "preceding_markers": 32,
+      "following_markers": 34
+    },
+    {
+      "pa1_s": 214.5,
+      "pa7_s": 214.530522275,
+      "group_start_s": 214.1438595,
+      "group_end_s": 214.758011125,
+      "preceding_markers": 48,
+      "following_markers": 18
+    },
+    {
+      "pa1_s": 215.5,
+      "pa7_s": 215.530277225,
+      "group_start_s": 215.34385825,
+      "group_end_s": 215.952983125,
+      "preceding_markers": 34,
+      "following_markers": 32
+    },
+    {
+      "pa1_s": 216.5,
+      "pa7_s": 216.53359315,
+      "group_start_s": 216.478148475,
+      "group_end_s": 217.091216975,
+      "preceding_markers": 8,
+      "following_markers": 58
+    },
+    {
+      "pa1_s": 220.5,
+      "pa7_s": 220.530266225,
+      "group_start_s": 220.0522649,
+      "group_end_s": 220.6664313,
+      "preceding_markers": 55,
+      "following_markers": 11
+    },
+    {
+      "pa1_s": 221.5,
+      "pa7_s": 221.530120375,
+      "group_start_s": 221.24366125,
+      "group_end_s": 221.852677675,
+      "preceding_markers": 41,
+      "following_markers": 25
+    },
+    {
+      "pa1_s": 222.5,
+      "pa7_s": 222.533129975,
+      "group_start_s": 222.43696005,
+      "group_end_s": 223.050032925,
+      "preceding_markers": 22,
+      "following_markers": 44
+    },
+    {
+      "pa1_s": 226.5,
+      "pa7_s": 226.530181225,
+      "group_start_s": 226.002386375,
+      "group_end_s": 226.616489525,
+      "preceding_markers": 59,
+      "following_markers": 7
+    },
+    {
+      "pa1_s": 227.5,
+      "pa7_s": 227.5300796,
+      "group_start_s": 227.195619775,
+      "group_end_s": 227.803560475,
+      "preceding_markers": 45,
+      "following_markers": 21
+    },
+    {
+      "pa1_s": 228.5,
+      "pa7_s": 228.530120525,
+      "group_start_s": 228.386717025,
+      "group_end_s": 228.999805075,
+      "preceding_markers": 31,
+      "following_markers": 35
+    },
+    {
+      "pa1_s": 232.5,
+      "pa7_s": 232.5310957,
+      "group_start_s": 231.969942675,
+      "group_end_s": 232.584144925,
+      "preceding_markers": 61,
+      "following_markers": 5
+    },
+    {
+      "pa1_s": 233.5,
+      "pa7_s": 233.5299145,
+      "group_start_s": 233.16988585,
+      "group_end_s": 233.777984925,
+      "preceding_markers": 47,
+      "following_markers": 19
+    },
+    {
+      "pa1_s": 234.5,
+      "pa7_s": 234.530037775,
+      "group_start_s": 234.36164245,
+      "group_end_s": 234.9760531,
+      "preceding_markers": 33,
+      "following_markers": 33
+    },
+    {
+      "pa1_s": 239.5,
+      "pa7_s": 239.53083695,
+      "group_start_s": 239.1203845,
+      "group_end_s": 239.72820545,
+      "preceding_markers": 50,
+      "following_markers": 16
+    },
+    {
+      "pa1_s": 240.5,
+      "pa7_s": 240.532014825,
+      "group_start_s": 240.31191525,
+      "group_end_s": 240.92489645,
+      "preceding_markers": 36,
+      "following_markers": 30
+    },
+    {
+      "pa1_s": 245.5,
+      "pa7_s": 245.5313524,
+      "group_start_s": 245.061572875,
+      "group_end_s": 245.670861875,
+      "preceding_markers": 54,
+      "following_markers": 12
+    },
+    {
+      "pa1_s": 246.5,
+      "pa7_s": 246.53052605,
+      "group_start_s": 246.2523914,
+      "group_end_s": 246.86681145,
+      "preceding_markers": 41,
+      "following_markers": 25
+    },
+    {
+      "pa1_s": 247.5,
+      "pa7_s": 247.529989825,
+      "group_start_s": 247.45245495,
+      "group_end_s": 248.06151335,
+      "preceding_markers": 16,
+      "following_markers": 50
+    },
+    {
+      "pa1_s": 251.5,
+      "pa7_s": 251.5305695,
+      "group_start_s": 251.0115477,
+      "group_end_s": 251.620954025,
+      "preceding_markers": 58,
+      "following_markers": 8
+    },
+    {
+      "pa1_s": 252.5,
+      "pa7_s": 252.530607725,
+      "group_start_s": 252.2023309,
+      "group_end_s": 252.816762,
+      "preceding_markers": 44,
+      "following_markers": 22
+    },
+    {
+      "pa1_s": 253.5,
+      "pa7_s": 253.5306556,
+      "group_start_s": 253.34413425,
+      "group_end_s": 253.952983175,
+      "preceding_markers": 34,
+      "following_markers": 32
+    },
+    {
+      "pa1_s": 258.5,
+      "pa7_s": 258.532505875,
+      "group_start_s": 258.1024637,
+      "group_end_s": 258.7179902,
+      "preceding_markers": 51,
+      "following_markers": 15
+    },
+    {
+      "pa1_s": 259.5,
+      "pa7_s": 259.53051135,
+      "group_start_s": 259.303420075,
+      "group_end_s": 259.91271075,
+      "preceding_markers": 37,
+      "following_markers": 29
+    },
+    {
+      "pa1_s": 260.5,
+      "pa7_s": 260.5304072,
+      "group_start_s": 260.494168575,
+      "group_end_s": 261.108553925,
+      "preceding_markers": 2,
+      "following_markers": 64
+    },
+    {
+      "pa1_s": 264.5,
+      "pa7_s": 264.532245225,
+      "group_start_s": 264.102100925,
+      "group_end_s": 264.71788455,
+      "preceding_markers": 51,
+      "following_markers": 15
+    },
+    {
+      "pa1_s": 265.5,
+      "pa7_s": 265.531368275,
+      "group_start_s": 265.29447705,
+      "group_end_s": 265.903361175,
+      "preceding_markers": 38,
+      "following_markers": 28
+    },
+    {
+      "pa1_s": 266.5,
+      "pa7_s": 266.531209325,
+      "group_start_s": 266.427942725,
+      "group_end_s": 267.04113735,
+      "preceding_markers": 25,
+      "following_markers": 41
+    },
+    {
+      "pa1_s": 270.5,
+      "pa7_s": 270.53031475,
+      "group_start_s": 270.00223565,
+      "group_end_s": 270.616426125,
+      "preceding_markers": 59,
+      "following_markers": 7
+    },
+    {
+      "pa1_s": 271.5,
+      "pa7_s": 271.53019305,
+      "group_start_s": 271.201588825,
+      "group_end_s": 271.810890875,
+      "preceding_markers": 44,
+      "following_markers": 22
+    },
+    {
+      "pa1_s": 272.5,
+      "pa7_s": 272.5301059,
+      "group_start_s": 272.38702555,
+      "group_end_s": 273.00007395,
+      "preceding_markers": 31,
+      "following_markers": 35
+    },
+    {
+      "pa1_s": 276.5,
+      "pa7_s": 276.530152175,
+      "group_start_s": 275.943141875,
+      "group_end_s": 276.5571962,
+      "preceding_markers": 63,
+      "following_markers": 3
+    }
+  ],
+  "method": "PA1 is at least 2ms after first and before last PA10 edge in a marker group; groups split at >200ms. Group assignment must be validated against UART CMD/start and export sequence; not wire TX timing.",
+  "uart_export_commands": 57,
+  "marker_group_sizes": [
+    66
+  ],
+  "first_marker_minus_cmd_done_ms_minmax": [
+    1.5888249999989057,
+    11.200375000015583
+  ],
+  "logical_gate_count": 31,
+  "basis": "Each of 57 successive full-64 UART exports maps to one distinct 66-pulse group, first PA10 follows corresponding CMD completion within reported interval; source sets exporting before begin and clears only on last step. Each accepted PA1 is strictly between first and last PA10 pulses in its group, >2ms from each. PA10 marks invocations, not UART wire transmission. UART ACK ordering and 1ms HAL quantization do not define the group boundaries.",
+  "limitation": "Temporal grouping uses >200ms gaps; group-to-command mapping validated in chronological order. Does not measure physical TX byte or hardware."
+}

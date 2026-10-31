@@ -1,0 +1,59 @@
+gyro: signed conversion, register order, all bus failures and bad ID passed
+watch: strict boundaries, zero, sign, gaps, stale, wrap, rings, snapshot, debounce passed; Watch=1640 History=1528
+runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed
+capture: 949 observed I2C samples, one sign-reversing episode, -150000 mdps / 3410 ms passed
+episode_log: CRC vector, 1025 torn-write prefixes, 8192 single-bit corruptions, full-slot reuse, queue rejection, read/program/busy failures and reboot passed (HOST MODEL)
+sd_spi: byte protocol SDHC/SDSC, address units, read/write, CMD13, rejected commands/tokens and init timeout passed (HOST EMULATOR)
+{
+  "scope": "Watch, GyroZ, EpisodeLog and SD SPI protocol on host fakes; MCU Board/HAL and performance measurement are excluded",
+  "files": [
+    {
+      "source": "firmware/App/episode_log.c",
+      "lines": 103,
+      "executed": 102,
+      "branches": 107,
+      "taken": 88,
+      "uncovered_lines": [
+        122
+      ]
+    },
+    {
+      "source": "firmware/Devices/gyro_z.c",
+      "lines": 19,
+      "executed": 19,
+      "branches": 12,
+      "taken": 12,
+      "uncovered_lines": []
+    },
+    {
+      "source": "firmware/Devices/sd_spi.c",
+      "lines": 55,
+      "executed": 54,
+      "branches": 70,
+      "taken": 57,
+      "uncovered_lines": [
+        10
+      ]
+    },
+    {
+      "source": "firmware/App/watch.c",
+      "lines": 99,
+      "executed": 99,
+      "branches": 72,
+      "taken": 71,
+      "uncovered_lines": []
+    }
+  ],
+  "totals": {
+    "lines": 276,
+    "executed": 274,
+    "branches": 261,
+    "taken": 228,
+    "line_percent": 99.28,
+    "branch_taken_percent": 87.36
+  },
+  "gate": {
+    "line_percent": 85,
+    "branch_taken_percent": 70
+  }
+}

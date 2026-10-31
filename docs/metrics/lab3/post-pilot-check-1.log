@@ -1,0 +1,25 @@
+python3 tools/check_project.py
+App/Devices dependency boundaries passed
+python3 tools/capture_fixture.py --check
+capture fixture: 949 observed register 0x47 reads match source
+/Library/Developer/CommandLineTools/usr/bin/make -C tests test
+watch: strict boundaries, zero, sign, gaps, stale, wrap, rings, snapshot, debounce passed; Watch=1640 History=1528
+gyro: signed conversion, register order, all bus failures and bad ID passed
+runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed
+capture: 949 observed I2C samples, one sign-reversing episode, -150000 mdps / 3410 ms passed
+episode_log: CRC vector, 1025 torn-write prefixes, 8192 single-bit corruptions, full-slot reuse, queue rejection, read/program/busy failures and reboot passed (HOST MODEL)
+sd_spi: byte protocol SDHC/SDSC, address units, read/write, CMD13, rejected commands/tokens and init timeout passed (HOST EMULATOR)
+perf: nested IRQ accounting, foreground overlap, statistics, timer wrap, skipped intervals and reset window passed (HOST CLOCK)
+clock16: 16-bit boundaries, repeated reads and uint32 wrap passed (HOST COUNTER)
+text_output: UART integer, string, signed limits and hex formats match libc (HOST)
+/Library/Developer/CommandLineTools/usr/bin/make -C tests sanitize
+/Library/Developer/CommandLineTools/usr/bin/make test BUILD=build/Darwin-arm64/sanitize CFLAGS='-std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer'
+watch: strict boundaries, zero, sign, gaps, stale, wrap, rings, snapshot, debounce passed; Watch=1640 History=1528
+gyro: signed conversion, register order, all bus failures and bad ID passed
+runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed
+capture: 949 observed I2C samples, one sign-reversing episode, -150000 mdps / 3410 ms passed
+episode_log: CRC vector, 1025 torn-write prefixes, 8192 single-bit corruptions, full-slot reuse, queue rejection, read/program/busy failures and reboot passed (HOST MODEL)
+sd_spi: byte protocol SDHC/SDSC, address units, read/write, CMD13, rejected commands/tokens and init timeout passed (HOST EMULATOR)
+perf: nested IRQ accounting, foreground overlap, statistics, timer wrap, skipped intervals and reset window passed (HOST CLOCK)
+clock16: 16-bit boundaries, repeated reads and uint32 wrap passed (HOST COUNTER)
+text_output: UART integer, string, signed limits and hex formats match libc (HOST)

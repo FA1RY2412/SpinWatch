@@ -1,0 +1,51 @@
+status ms=5447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=6447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=7447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=8447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=9447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=10347 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=10347000 handled_us=10347000 done_us=10351000
+status ms=10447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=10456 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=10455000 handled_us=10456000 done_us=10459000
+status ms=10572 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=10572000 handled_us=10572000 done_us=10576000
+status ms=10672 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=10672000 handled_us=10672000 done_us=10676000
+status ms=10780 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=10780000 handled_us=10780000 done_us=10784000
+status ms=10880 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=10880000 handled_us=10880000 done_us=10884000
+status ms=10979 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=10979000 handled_us=10979000 done_us=10983000
+status ms=11080 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=11080000 handled_us=11080000 done_us=11084000
+status ms=11121 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=11120000 handled_us=11121000 done_us=11125000
+status ms=11447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=11730 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=11729000 handled_us=11730000 done_us=11734000
+status ms=11737 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=11730000 handled_us=11737000 done_us=11741000
+status ms=12356 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=12355000 handled_us=12356000 done_us=12360000
+status ms=12363 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=12356000 handled_us=12363000 done_us=12367000
+status ms=12370 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+CMD name=status rx_us=12356000 handled_us=12370000 done_us=12374000
+status ms=12447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=13447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=14447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=15447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=16447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=17447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=18447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=19447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=20447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=21447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=22447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=23447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=24447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=25447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=26447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=27447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0

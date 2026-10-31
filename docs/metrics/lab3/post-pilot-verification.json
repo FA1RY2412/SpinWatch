@@ -1,0 +1,88 @@
+{
+  "at": "2026-10-28T22:59:42.804593+02:00",
+  "source_id": "097bc5ffb1ff89a8c957f4313a551b9045dd0d644b77a32c3fb140a701a78aac",
+  "checks": [
+    {
+      "command": [
+        "make",
+        "test",
+        "sanitize"
+      ],
+      "started_at": "2026-10-28T22:59:31.256338+02:00",
+      "ended_at": "2026-10-28T22:59:33.000204+02:00",
+      "exit_code": 0,
+      "log": "/Users/pliffdax/Projects/university/Study/People/Голуб Денис Дмитрович/2026-Fall/SP/Lab03/Work/post-pilot-fix/check-1.log",
+      "sha256": "62cb483f4e39d6ed799c66cdaa780c9fb3304c0b2d6bfdb78d399f070e741334"
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "spinwatch-lab3-clockfix-linux",
+        "-v",
+        "/Users/pliffdax/Projects/university/Study/People/Голуб Денис Дмитрович/2026-Fall/SP/Lab01/Work/ToolSafe:/workspace",
+        "-w",
+        "/workspace",
+        "--user",
+        "501:20",
+        "spinwatch-build:lab2",
+        "sh",
+        "-c",
+        "make test sanitize && python3 tools/coverage.py"
+      ],
+      "started_at": "2026-10-28T22:59:33.000458+02:00",
+      "ended_at": "2026-10-28T22:59:37.664896+02:00",
+      "exit_code": 0,
+      "log": "/Users/pliffdax/Projects/university/Study/People/Голуб Денис Дмитрович/2026-Fall/SP/Lab03/Work/post-pilot-fix/check-2.log",
+      "sha256": "18ec1d6dae84f78b19cbd812a1cbbd1569ba72dc0c2ed079ab6187530d069864"
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "spinwatch-lab3-clockfix-repeat",
+        "-v",
+        "/Users/pliffdax/Projects/university/Study/People/Голуб Денис Дмитрович/2026-Fall/SP/Lab01/Work/ToolSafe:/workspace",
+        "-w",
+        "/workspace",
+        "--user",
+        "501:20",
+        "spinwatch-build:lab2",
+        "make",
+        "-C",
+        "firmware",
+        "clean",
+        "all"
+      ],
+      "started_at": "2026-10-28T22:59:37.665166+02:00",
+      "ended_at": "2026-10-28T22:59:42.802480+02:00",
+      "exit_code": 0,
+      "log": "/Users/pliffdax/Projects/university/Study/People/Голуб Денис Дмитрович/2026-Fall/SP/Lab03/Work/post-pilot-fix/check-3.log",
+      "sha256": "cffdf6038329db99fed835056ec6670dcc6c87916d9eaf58f3161dc4cb2b89b3"
+    }
+  ],
+  "build_reproducible": {
+    "firmware.elf": true,
+    "firmware.hex": true,
+    "firmware.bin": true
+  },
+  "firmware": {
+    "firmware.elf": {
+      "sha256": "b365c7556e18b2ba7c50536a4a7fc154d350390d2090e142b9aca259f646323d",
+      "bytes": 503952
+    },
+    "firmware.hex": {
+      "sha256": "02cb939d6cc930bd85cd6d00ba00374ef14303d52c11589f4bcef8f4e0215155",
+      "bytes": 80354
+    },
+    "firmware.bin": {
+      "sha256": "b314d762d09753cb4d51fd31a0ede6f20865d31d32a81e12c23f239cf21f3974",
+      "bytes": 28536
+    }
+  },
+  "MCU_revalidation_pending": true
+}

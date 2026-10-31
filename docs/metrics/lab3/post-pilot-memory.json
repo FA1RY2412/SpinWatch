@@ -1,0 +1,508 @@
+{
+  "elf_sha256": "b365c7556e18b2ba7c50536a4a7fc154d350390d2090e142b9aca259f646323d",
+  "sections": {
+    ".isr_vector": {
+      "bytes": 192,
+      "address": 134217728
+    },
+    ".text": {
+      "bytes": 26044,
+      "address": 134217920
+    },
+    ".rodata": {
+      "bytes": 2180,
+      "address": 134243964
+    },
+    ".ARM": {
+      "bytes": 8,
+      "address": 134246144
+    },
+    ".init_array": {
+      "bytes": 4,
+      "address": 134246152
+    },
+    ".fini_array": {
+      "bytes": 4,
+      "address": 134246156
+    },
+    ".data": {
+      "bytes": 104,
+      "address": 536870912
+    },
+    ".bss": {
+      "bytes": 7448,
+      "address": 536871016
+    },
+    "._user_heap_stack": {
+      "bytes": 2560,
+      "address": 536878464
+    },
+    ".ARM.attributes": {
+      "bytes": 40,
+      "address": 0
+    },
+    ".comment": {
+      "bytes": 38,
+      "address": 0
+    },
+    ".debug_info": {
+      "bytes": 179543,
+      "address": 0
+    },
+    ".debug_abbrev": {
+      "bytes": 31987,
+      "address": 0
+    },
+    ".debug_loc": {
+      "bytes": 76994,
+      "address": 0
+    },
+    ".debug_aranges": {
+      "bytes": 5232,
+      "address": 0
+    },
+    ".debug_ranges": {
+      "bytes": 7240,
+      "address": 0
+    },
+    ".debug_line": {
+      "bytes": 100778,
+      "address": 0
+    },
+    ".debug_str": {
+      "bytes": 24909,
+      "address": 0
+    },
+    ".debug_frame": {
+      "bytes": 12676,
+      "address": 0
+    },
+    ".debug_loclists": {
+      "bytes": 8506,
+      "address": 0
+    },
+    ".debug_rnglists": {
+      "bytes": 361,
+      "address": 0
+    },
+    ".debug_line_str": {
+      "bytes": 312,
+      "address": 0
+    }
+  },
+  "static_ram_bytes": 7552,
+  "reserved_heap_bytes": 512,
+  "painted_stack_bytes": 2048,
+  "ram_after_link_reserves_bytes": 2176,
+  "heap_max_before_reserved_stack_bytes": 2688,
+  "modules_input_upper_estimates": {
+    "build/startup_stm32c031xx.o": {
+      "isr_vector": 192,
+      "text": 82
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/crtbegin.o": {
+      "text": 152,
+      "bss": 28
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-init.o)": {
+      "text": 72
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-memset.o)": {
+      "text": 168
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-errno.o)": {
+      "text": 12
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-setvbuf.o)": {
+      "text": 344
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-malloc.o)": {
+      "text": 40
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-makebuf.o)": {
+      "text": 272
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-strcmp.o)": {
+      "text": 136
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-memcpy-stub.o)": {
+      "text": 140
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-isattyr.o)": {
+      "text": 36
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-findfp.o)": {
+      "text": 600,
+      "data": 12,
+      "bss": 316
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-fflush.o)": {
+      "text": 424
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-mallocr.o)": {
+      "text": 344,
+      "bss": 8
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-freer.o)": {
+      "text": 184
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-fwalk.o)": {
+      "text": 68
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-fstatr.o)": {
+      "text": 40
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-mlock.o)": {
+      "text": 8
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-sbrkr.o)": {
+      "text": 36
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-stdio.o)": {
+      "text": 168
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-closer.o)": {
+      "text": 36
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-readr.o)": {
+      "text": 40
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-lseekr.o)": {
+      "text": 40
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-writer.o)": {
+      "text": 40
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_thumb1_case_uqi.o)": {
+      "text": 20
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_thumb1_case_uhi.o)": {
+      "text": 20
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)": {
+      "text": 276
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_divsi3.o)": {
+      "text": 468
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)": {
+      "text": 4
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_aeabi_ldivmod.o)": {
+      "text": 72
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_aeabi_uldivmod.o)": {
+      "text": 64
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_muldi3.o)": {
+      "text": 92
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_udivmoddi4.o)": {
+      "text": 408,
+      "ARM": 8
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(bpabi.o)": {
+      "text": 60
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_clzdi2.o)": {
+      "text": 24
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_divdi3.o)": {
+      "text": 484,
+      "ARM": 0
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v6-m/nofp/libgcc.a(_clzsi2.o)": {
+      "text": 60
+    },
+    "build/gyro_z.o": {
+      "text": 180,
+      "rodata": 8
+    },
+    "build/board.o": {
+      "text": 1634,
+      "rodata": 12,
+      "bss": 2497
+    },
+    "build/runtime.o": {
+      "text": 3600,
+      "rodata": 3846,
+      "bss": 4015
+    },
+    "build/board_lab3.o": {
+      "text": 694,
+      "rodata": 20,
+      "bss": 33
+    },
+    "build/perf.o": {
+      "text": 558,
+      "bss": 297
+    },
+    "build/text_output.o": {
+      "text": 256
+    },
+    "build/sd_spi.o": {
+      "text": 758
+    },
+    "build/episode_log.o": {
+      "text": 1548
+    },
+    "build/watch.o": {
+      "text": 1032,
+      "rodata": 2
+    },
+    "build/stm32c0xx_hal_adc.o": {
+      "text": 2068
+    },
+    "build/stm32c0xx_hal_adc_ex.o": {
+      "text": 284
+    },
+    "build/main.o": {
+      "text": 430,
+      "bss": 220
+    },
+    "build/stm32c0xx_it.o": {
+      "text": 76
+    },
+    "build/stm32c0xx_hal_msp.o": {
+      "text": 272
+    },
+    "build/syscalls.o": {
+      "text": 76
+    },
+    "build/sysmem.o": {
+      "text": 96,
+      "bss": 8
+    },
+    "build/stm32c0xx_hal.o": {
+      "text": 140,
+      "data": 8,
+      "bss": 4
+    },
+    "build/stm32c0xx_hal_cortex.o": {
+      "text": 160
+    },
+    "build/stm32c0xx_hal_rcc.o": {
+      "text": 1128
+    },
+    "build/stm32c0xx_hal_rcc_ex.o": {
+      "text": 276
+    },
+    "build/stm32c0xx_hal_gpio.o": {
+      "text": 440
+    },
+    "build/stm32c0xx_hal_dma.o": {
+      "text": 240
+    },
+    "build/stm32c0xx_hal_i2c.o": {
+      "text": 172
+    },
+    "build/stm32c0xx_hal_i2c_ex.o": {
+      "text": 148
+    },
+    "build/stm32c0xx_hal_uart.o": {
+      "text": 4170,
+      "rodata": 27
+    },
+    "build/stm32c0xx_hal_uart_ex.o": {
+      "text": 6
+    },
+    "build/system_stm32c0xx.o": {
+      "text": 16,
+      "rodata": 96,
+      "data": 4
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-impure.o)": {
+      "data": 80
+    },
+    "/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-reent.o)": {
+      "bss": 4
+    }
+  },
+  "module_limits": "Input contributions in GNU map can overlap after string merging/relaxation. Do not sum these as exact final flash. Final section totals and named RAM symbols are authoritative.",
+  "largest_ram_symbols": [
+    {
+      "symbol": "perf_adc_period",
+      "bytes": 28,
+      "kind": "B"
+    },
+    {
+      "symbol": "perf_imu_period",
+      "bytes": 28,
+      "kind": "B"
+    },
+    {
+      "symbol": "line",
+      "bytes": 64,
+      "kind": "b"
+    },
+    {
+      "symbol": "rx_lines",
+      "bytes": 64,
+      "kind": "b"
+    },
+    {
+      "symbol": "_impure_data",
+      "bytes": 76,
+      "kind": "D"
+    },
+    {
+      "symbol": "hi2c1",
+      "bytes": 76,
+      "kind": "B"
+    },
+    {
+      "symbol": "adc",
+      "bytes": 100,
+      "kind": "b"
+    },
+    {
+      "symbol": "huart2",
+      "bytes": 144,
+      "kind": "B"
+    },
+    {
+      "symbol": "perf_stats",
+      "bytes": 216,
+      "kind": "B"
+    },
+    {
+      "symbol": "rx_ring",
+      "bytes": 256,
+      "kind": "b"
+    },
+    {
+      "symbol": "__sf",
+      "bytes": 312,
+      "kind": "B"
+    },
+    {
+      "symbol": "journal",
+      "bytes": 692,
+      "kind": "b"
+    },
+    {
+      "symbol": "snapshot",
+      "bytes": 1528,
+      "kind": "b"
+    },
+    {
+      "symbol": "watch",
+      "bytes": 1632,
+      "kind": "b"
+    },
+    {
+      "symbol": "tx_ring",
+      "bytes": 2048,
+      "kind": "b"
+    }
+  ],
+  "largest_compiled_frames": [
+    {
+      "location": "Platform/board.c:83:18:bus_write",
+      "frame": 272,
+      "kind": "static"
+    },
+    {
+      "location": "Platform/runtime.c:199:6:runtime_poll",
+      "frame": 104,
+      "kind": "static"
+    },
+    {
+      "location": "Platform/runtime.c:47:13:status",
+      "frame": 72,
+      "kind": "static"
+    },
+    {
+      "location": "Platform/runtime.c:176:6:runtime_init",
+      "frame": 72,
+      "kind": "static"
+    },
+    {
+      "location": "Platform/text_output.c:5:13:number",
+      "frame": 64,
+      "kind": "static"
+    },
+    {
+      "location": "Core/Src/main.c:79:5:main",
+      "frame": 64,
+      "kind": "static"
+    },
+    {
+      "location": "Core/Src/stm32c0xx_hal_msp.c:85:6:HAL_I2C_MspInit",
+      "frame": 64,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:2373:19:HAL_I2C_Mem_Write",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:2510:19:HAL_I2C_Mem_Read",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:2647:19:HAL_I2C_Mem_Write_IT",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:2741:19:HAL_I2C_Mem_Read_IT",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:2833:19:HAL_I2C_Mem_Write_DMA",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:2980:19:HAL_I2C_Mem_Read_DMA",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:3123:19:HAL_I2C_IsDeviceReady",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:3352:19:HAL_I2C_Master_Seq_Transmit_DMA",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:3607:19:HAL_I2C_Master_Seq_Receive_DMA",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Core/Src/main.c:126:6:SystemClock_Config",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Platform/board.c:172:6:board_init",
+      "frame": 56,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:1354:19:HAL_I2C_Slave_Transmit",
+      "frame": 48,
+      "kind": "static"
+    },
+    {
+      "location": "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c.c:1497:19:HAL_I2C_Slave_Receive",
+      "frame": 48,
+      "kind": "static"
+    }
+  ],
+  "stack_limits": [
+    "GCC .su gives individual frames, not complete call depth.",
+    "Prebuilt newlib/libgcc and indirect callback paths are not fully bounded by .su.",
+    "Runtime stack painting and heap peak require an actual MCU/Wokwi run."
+  ],
+  "runtime_stack_used_bytes": null,
+  "runtime_heap_peak_bytes": null
+}

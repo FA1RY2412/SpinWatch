@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "paced",
+    "sent": 1,
+    "responses": 1,
+    "elapsed_wall_s": 0.107
+  },
+  {
+    "kind": "paced",
+    "sent": 1,
+    "responses": 1,
+    "elapsed_wall_s": 0.108
+  },
+  {
+    "kind": "paced",
+    "sent": 1,
+    "responses": 1,
+    "elapsed_wall_s": 0.107
+  },
+  {
+    "kind": "paced",
+    "sent": 1,
+    "responses": 1,
+    "elapsed_wall_s": 0.106
+  },
+  {
+    "kind": "paced",
+    "sent": 1,
+    "responses": 1,
+    "elapsed_wall_s": 0.107
+  },
+  {
+    "kind": "paced",
+    "sent": 1,
+    "responses": 1,
+    "elapsed_wall_s": 0.108
+  },
+  {
+    "kind": "paced",
+    "sent": 1,
+    "responses": 1,
+    "elapsed_wall_s": 0.11
+  },
+  {
+    "kind": "paced",
+    "sent": 1,
+    "responses": 1,
+    "elapsed_wall_s": 0.053
+  },
+  {
+    "kind": "burst",
+    "sent": 1,
+    "responses": 1,
+    "elapsed_wall_s": 0.052
+  },
+  {
+    "kind": "burst",
+    "sent": 2,
+    "responses": 2,
+    "elapsed_wall_s": 0.16
+  },
+  {
+    "kind": "burst",
+    "sent": 4,
+    "responses": 3,
+    "elapsed_wall_s": 5.032
+  }
+]

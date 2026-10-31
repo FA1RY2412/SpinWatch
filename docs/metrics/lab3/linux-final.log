@@ -1,0 +1,41 @@
+python3 tools/check_project.py
+App/Devices dependency boundaries passed
+python3 tools/capture_fixture.py --check
+capture fixture: 949 observed register 0x47 reads match source
+make -C tests test
+make[1]: Entering directory '/workspace/tests'
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O0 -g -Wall -Wextra -Werror test_watch.c ../firmware/App/watch.c ../firmware/Devices/gyro_z.c -o "build/Linux-aarch64/test_watch"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O0 -g -Wall -Wextra -Werror test_gyro.c ../firmware/App/watch.c ../firmware/Devices/gyro_z.c -o "build/Linux-aarch64/test_gyro"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O0 -g -Wall -Wextra -Werror -DRUNTIME_TEST_PRINTF test_runtime.c ../firmware/App/watch.c ../firmware/Devices/gyro_z.c ../firmware/Platform/runtime.c ../firmware/Platform/perf.c ../firmware/App/episode_log.c fakes/lab3_board.c -o "build/Linux-aarch64/test_runtime"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O0 -g -Wall -Wextra -Werror test_capture.c ../firmware/App/watch.c ../firmware/Devices/gyro_z.c -o "build/Linux-aarch64/test_capture"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O0 -g -Wall -Wextra -Werror test_episode_log.c ../firmware/App/episode_log.c -o "build/Linux-aarch64/test_episode_log"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O0 -g -Wall -Wextra -Werror test_sd_spi.c ../firmware/Devices/sd_spi.c -o "build/Linux-aarch64/test_sd_spi"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O0 -g -Wall -Wextra -Werror test_perf.c ../firmware/Platform/perf.c -o "build/Linux-aarch64/test_perf"
+watch: strict boundaries, zero, sign, gaps, stale, wrap, rings, snapshot, debounce passed; Watch=1640 History=1528
+gyro: signed conversion, register order, all bus failures and bad ID passed
+runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed
+capture: 949 observed I2C samples, one sign-reversing episode, -150000 mdps / 3410 ms passed
+episode_log: CRC vector, 1025 torn-write prefixes, 8192 single-bit corruptions, full-slot reuse, queue rejection, read/program/busy failures and reboot passed (HOST MODEL)
+sd_spi: byte protocol SDHC/SDSC, address units, read/write, CMD13, rejected commands/tokens and init timeout passed (HOST EMULATOR)
+perf: nested IRQ accounting, foreground overlap, statistics, timer wrap, skipped intervals and reset window passed (HOST CLOCK)
+make[1]: Leaving directory '/workspace/tests'
+make -C tests sanitize
+make[1]: Entering directory '/workspace/tests'
+make test BUILD=build/Linux-aarch64/sanitize CFLAGS='-std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer'
+make[2]: Entering directory '/workspace/tests'
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_watch.c ../firmware/App/watch.c ../firmware/Devices/gyro_z.c -o "build/Linux-aarch64/sanitize/test_watch"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_gyro.c ../firmware/App/watch.c ../firmware/Devices/gyro_z.c -o "build/Linux-aarch64/sanitize/test_gyro"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -DRUNTIME_TEST_PRINTF test_runtime.c ../firmware/App/watch.c ../firmware/Devices/gyro_z.c ../firmware/Platform/runtime.c ../firmware/Platform/perf.c ../firmware/App/episode_log.c fakes/lab3_board.c -o "build/Linux-aarch64/sanitize/test_runtime"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_capture.c ../firmware/App/watch.c ../firmware/Devices/gyro_z.c -o "build/Linux-aarch64/sanitize/test_capture"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_episode_log.c ../firmware/App/episode_log.c -o "build/Linux-aarch64/sanitize/test_episode_log"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_sd_spi.c ../firmware/Devices/sd_spi.c -o "build/Linux-aarch64/sanitize/test_sd_spi"
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_perf.c ../firmware/Platform/perf.c -o "build/Linux-aarch64/sanitize/test_perf"
+watch: strict boundaries, zero, sign, gaps, stale, wrap, rings, snapshot, debounce passed; Watch=1640 History=1528
+gyro: signed conversion, register order, all bus failures and bad ID passed
+runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed
+capture: 949 observed I2C samples, one sign-reversing episode, -150000 mdps / 3410 ms passed
+episode_log: CRC vector, 1025 torn-write prefixes, 8192 single-bit corruptions, full-slot reuse, queue rejection, read/program/busy failures and reboot passed (HOST MODEL)
+sd_spi: byte protocol SDHC/SDSC, address units, read/write, CMD13, rejected commands/tokens and init timeout passed (HOST EMULATOR)
+perf: nested IRQ accounting, foreground overlap, statistics, timer wrap, skipped intervals and reset window passed (HOST CLOCK)
+make[2]: Leaving directory '/workspace/tests'
+make[1]: Leaving directory '/workspace/tests'

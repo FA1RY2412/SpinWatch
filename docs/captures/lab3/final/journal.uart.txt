@@ -1,0 +1,130 @@
+status ms=4446 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=5447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=6447 state=idle adc=0 adc_ok=1 gyro_ok=1 limit=0 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+zeroing ms=7141 limit_mdps=30000
+CMD name=start rx_us=7138000 handled_us=7138000 done_us=7142000
+status ms=7447 state=zeroing adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+state ms=8142 value=observing zero=0 reason=0
+status ms=8447 state=observing adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=9447 state=observing adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=10447 state=observing adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+status ms=11447 state=observing adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+journal begin next=104
+CMD name=journal rx_us=12346000 handled_us=12346000 done_us=12347000
+status ms=12448 state=observing adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+persist seq=1 session=1 start=34854 duration=4800 peak_mdps=134000 reason=0
+persist seq=2 session=2 start=84192 duration=1150 peak_mdps=134000 reason=0
+persist seq=3 session=2 start=163252 duration=480 peak_mdps=-154000 reason=0
+persist seq=4 session=3 start=267774 duration=470 peak_mdps=133000 reason=0
+persist seq=5 session=3 start=322294 duration=460 peak_mdps=-155000 reason=0
+persist seq=6 session=3 start=379534 duration=480 peak_mdps=133000 reason=0
+persist seq=7 session=3 start=442324 duration=450 peak_mdps=-155000 reason=0
+persist seq=8 session=3 start=499684 duration=469 peak_mdps=133000 reason=0
+persist seq=9 session=3 start=560314 duration=460 peak_mdps=-155000 reason=0
+persist seq=10 session=3 start=619524 duration=460 peak_mdps=133000 reason=0
+persist seq=11 session=3 start=681123 duration=460 peak_mdps=-155000 reason=0
+persist seq=12 session=3 start=741624 duration=450 peak_mdps=133000 reason=0
+persist seq=13 session=3 start=799294 duration=470 peak_mdps=-155000 reason=0
+persist seq=14 session=3 start=875614 duration=280 peak_mdps=133000 reason=0
+persist seq=15 session=3 start=892214 duration=270 peak_mdps=133000 reason=0
+persist seq=16 session=4 start=26539 duration=270 peak_mdps=133000 reason=0
+persist seq=17 session=4 start=67539 duration=280 peak_mdps=-155000 reason=0
+persist seq=18 session=4 start=129269 duration=280 peak_mdps=133000 reason=0
+persist seq=19 session=4 start=187499 duration=270 peak_mdps=-155000 reason=0
+persist seq=20 session=4 start=247599 duration=280 peak_mdps=133000 reason=0
+persist seq=21 session=4 start=308878 duration=270 peak_mdps=-155000 reason=0
+persist seq=22 session=4 start=369359 duration=260 peak_mdps=133000 reason=0
+persist seq=23 session=4 start=427799 duration=270 peak_mdps=-155000 reason=0
+status ms=13475 state=observing adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=0 overwritten=0,0 rx=0 tx=0 reason=0
+persist seq=24 session=4 start=489159 duration=270 peak_mdps=133000 reason=0
+persist seq=25 session=4 start=547509 duration=270 peak_mdps=-155000 reason=0
+persist seq=26 session=4 start=607859 duration=270 peak_mdps=133000 reason=0
+persist seq=27 session=4 start=669869 duration=270 peak_mdps=-155000 reason=0
+persist seq=28 session=4 start=730039 duration=270 peak_mdps=133000 reason=0
+persist seq=29 session=4 start=787719 duration=270 peak_mdps=-155000 reason=0
+persist seq=30 session=4 start=848579 duration=269 peak_mdps=133000 reason=0
+persist seq=31 session=4 start=909109 duration=270 peak_mdps=-155000 reason=0
+persist seq=32 session=4 start=967829 duration=280 peak_mdps=133000 reason=0
+persist seq=33 session=4 start=1028139 duration=270 peak_mdps=-155000 reason=0
+persist seq=34 session=4 start=1087579 duration=270 peak_mdps=133000 reason=0
+persist seq=35 session=4 start=1147609 duration=280 peak_mdps=-155000 reason=0
+persist seq=36 session=4 start=1207789 duration=270 peak_mdps=133000 reason=0
+persist seq=37 session=4 start=1267699 duration=280 peak_mdps=-155000 reason=0
+persist seq=38 session=4 start=1327709 duration=280 peak_mdps=133000 reason=0
+persist seq=39 session=4 start=1387578 duration=271 peak_mdps=-155000 reason=0
+persist seq=40 session=4 start=1447599 duration=270 peak_mdps=133000 reason=0
+persist seq=41 session=4 start=1507649 duration=280 peak_mdps=-155000 reason=0
+persist seq=42 session=4 start=1567879 duration=269 peak_mdps=133000 reason=0
+persist seq=43 session=4 start=1627899 duration=270 peak_mdps=-155000 reason=0
+persist seq=44 session=4 start=1687849 duration=270 peak_mdps=133000 reason=0
+persist seq=45 session=4 start=1747469 duration=279 peak_mdps=-155000 reason=0
+persist seq=46 session=5 start=17892 duration=280 peak_mdps=133000 reason=0
+persist seq=47 session=5 start=65412 duration=270 peak_mdps=-155000 reason=0
+status ms=14497 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3
+persist seq=48 session=5 start=125472 duration=270 peak_mdps=133000 reason=0
+persist seq=49 session=5 start=185441 duration=271 peak_mdps=-155000 reason=0
+persist seq=50 session=5 start=245202 duration=270 peak_mdps=133000 reason=0
+persist seq=51 session=5 start=306242 duration=270 peak_mdps=-155000 reason=0
+persist seq=52 session=5 start=365742 duration=270 peak_mdps=133000 reason=0
+persist seq=53 session=5 start=425652 duration=270 peak_mdps=-155000 reason=0
+persist seq=54 session=5 start=485292 duration=280 peak_mdps=133000 reason=0
+persist seq=55 session=5 start=545302 duration=270 peak_mdps=-155000 reason=0
+persist seq=56 session=5 start=606342 duration=280 peak_mdps=133000 reason=0
+persist seq=57 session=5 start=665412 duration=280 peak_mdps=-155000 reason=0
+persist seq=58 session=5 start=725572 duration=270 peak_mdps=133000 reason=0
+persist seq=59 session=5 start=785191 duration=271 peak_mdps=-155000 reason=0
+persist seq=60 session=5 start=845392 duration=270 peak_mdps=133000 reason=0
+persist seq=61 session=5 start=905522 duration=270 peak_mdps=-155000 reason=0
+persist seq=62 session=5 start=965652 duration=270 peak_mdps=133000 reason=0
+persist seq=63 session=5 start=1025572 duration=270 peak_mdps=-155000 reason=0
+persist seq=64 session=5 start=1085552 duration=270 peak_mdps=133000 reason=0
+persist seq=65 session=5 start=1145322 duration=270 peak_mdps=-155000 reason=0
+persist seq=66 session=5 start=1206352 duration=270 peak_mdps=133000 reason=0
+persist seq=67 session=5 start=1267302 duration=270 peak_mdps=-155000 reason=0
+persist seq=68 session=5 start=1325312 duration=510 peak_mdps=133000 reason=0
+persist seq=69 session=5 start=1385412 duration=280 peak_mdps=-155000 reason=0
+persist seq=70 session=5 start=1445362 duration=270 peak_mdps=133000 reason=0
+persist seq=71 session=5 start=1505422 duration=270 peak_mdps=-155000 reason=0
+status ms=15518 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3
+persist seq=72 session=5 start=1565172 duration=270 peak_mdps=133000 reason=0
+persist seq=73 session=5 start=1625582 duration=270 peak_mdps=-155000 reason=0
+persist seq=74 session=5 start=1685402 duration=270 peak_mdps=133000 reason=0
+persist seq=75 session=5 start=1745392 duration=270 peak_mdps=-155000 reason=0
+persist seq=76 session=5 start=1805382 duration=269 peak_mdps=133000 reason=0
+persist seq=77 session=5 start=1865492 duration=270 peak_mdps=-155000 reason=0
+persist seq=78 session=5 start=1925462 duration=270 peak_mdps=133000 reason=0
+persist seq=79 session=5 start=1985312 duration=270 peak_mdps=-155000 reason=0
+persist seq=80 session=5 start=2045422 duration=270 peak_mdps=133000 reason=0
+persist seq=81 session=5 start=2105382 duration=270 peak_mdps=-155000 reason=0
+persist seq=82 session=5 start=2165522 duration=270 peak_mdps=133000 reason=0
+persist seq=83 session=5 start=2225342 duration=530 peak_mdps=-155000 reason=0
+persist seq=84 session=5 start=2285452 duration=270 peak_mdps=133000 reason=0
+persist seq=85 session=5 start=2345572 duration=280 peak_mdps=-155000 reason=0
+persist seq=86 session=5 start=2405202 duration=280 peak_mdps=133000 reason=0
+persist seq=87 session=5 start=2465152 duration=280 peak_mdps=-155000 reason=0
+persist seq=88 session=5 start=2526552 duration=280 peak_mdps=133000 reason=0
+persist seq=89 session=5 start=2590022 duration=279 peak_mdps=-155000 reason=0
+persist seq=90 session=5 start=2650772 duration=280 peak_mdps=133000 reason=0
+persist seq=91 session=5 start=2837702 duration=460 peak_mdps=-155000 reason=0
+persist seq=92 session=5 start=2891912 duration=490 peak_mdps=133000 reason=0
+persist seq=93 session=5 start=2958312 duration=480 peak_mdps=-155000 reason=0
+persist seq=94 session=5 start=3013192 duration=310 peak_mdps=133000 reason=0
+persist seq=95 session=5 start=3069501 duration=281 peak_mdps=-155000 reason=0
+status ms=16541 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3
+persist seq=96 session=5 start=3139612 duration=490 peak_mdps=133000 reason=0
+persist seq=97 session=5 start=3197772 duration=520 peak_mdps=-155000 reason=0
+persist seq=98 session=5 start=3252972 duration=490 peak_mdps=133000 reason=0
+persist seq=99 session=5 start=3330832 duration=500 peak_mdps=-155000 reason=0
+persist seq=100 session=5 start=3375992 duration=490 peak_mdps=133000 reason=0
+persist seq=101 session=5 start=3431962 duration=470 peak_mdps=-155000 reason=0
+persist seq=102 session=5 start=3498052 duration=499 peak_mdps=133000 reason=0
+persist seq=103 session=5 start=3551742 duration=490 peak_mdps=-155000 reason=0
+journal end
+status ms=17541 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3
+status ms=18542 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3
+status ms=19542 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3
+status ms=20542 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3
+status ms=21542 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3
+status ms=22542 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3
+status ms=23542 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3
+status ms=24542 state=fault adc=0 adc_ok=1 gyro_ok=1 limit=30000 zero=0 speed=0 active=0 episodes=0 sessions=1 overwritten=0,0 rx=0 tx=0 reason=3

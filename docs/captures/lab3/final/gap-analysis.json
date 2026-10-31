@@ -1,0 +1,67 @@
+{
+  "journal_command_hal_s": 12.346,
+  "first_fault_status_hal_s": 14.497,
+  "largest_imu_gaps_s": [
+    {
+      "start": 13.523760625,
+      "end": 13.57922255,
+      "duration_ms": 55.462,
+      "store_overlaps": 1
+    },
+    {
+      "start": 15.566347775,
+      "end": 15.62154295,
+      "duration_ms": 55.195,
+      "store_overlaps": 1
+    },
+    {
+      "start": 16.5897184,
+      "end": 16.64489545,
+      "duration_ms": 55.177,
+      "store_overlaps": 1
+    },
+    {
+      "start": 14.5453483,
+      "end": 14.600127225,
+      "duration_ms": 54.779,
+      "store_overlaps": 1
+    },
+    {
+      "start": 15.52019815,
+      "end": 15.566347775,
+      "duration_ms": 46.15,
+      "store_overlaps": 1
+    },
+    {
+      "start": 16.543672175,
+      "end": 16.5897184,
+      "duration_ms": 46.046,
+      "store_overlaps": 1
+    },
+    {
+      "start": 13.47771735,
+      "end": 13.523760625,
+      "duration_ms": 46.043,
+      "store_overlaps": 1
+    },
+    {
+      "start": 14.499554725,
+      "end": 14.5453483,
+      "duration_ms": 45.794,
+      "store_overlaps": 1
+    },
+    {
+      "start": 16.89665675,
+      "end": 16.938955625,
+      "duration_ms": 42.299,
+      "store_overlaps": 1
+    },
+    {
+      "start": 16.8545759,
+      "end": 16.89665675,
+      "duration_ms": 42.081,
+      "store_overlaps": 1
+    }
+  ],
+  "scope": "VCD and HAL are model clocks; store marker covers full storage step. Coincidence does not prove cause."
+}

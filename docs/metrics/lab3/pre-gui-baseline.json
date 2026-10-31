@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-10-28T15:26:57.456031+02:00",
+  "git_head": "5b19443396c7434248bed204baa4240d52375ad0",
+  "git_status": " M .gitignore\n M diagram.json\n M firmware/App/watch.h\n M firmware/Core/Src/main.c\n M firmware/Core/Src/stm32c0xx_it.c\n M firmware/Core/Src/sysmem.c\n M firmware/Makefile\n M firmware/Platform/board.c\n M firmware/Platform/board.h\n M firmware/Platform/runtime.c\n M firmware/STM32C031C6Tx_FLASH.ld\n M tests/Makefile\n M tests/fakes/main.h\n M tests/test_runtime.c\n M tools/check_project.py\n M tools/coverage.py\n M wokwi.toml\n?? docs/baseline-lab4.md\n?? docs/captures/lab3/\n?? docs/figures/lab3-superloop.flow\n?? docs/limitations.md\n?? docs/metrics/\n?? docs/tasks.md\n?? firmware/App/episode_log.c\n?? firmware/App/episode_log.h\n?? firmware/Devices/sd_spi.c\n?? firmware/Devices/sd_spi.h\n?? firmware/Devices/sector_io.h\n?? firmware/Platform/board_lab3.c\n?? firmware/Platform/perf.c\n?? firmware/Platform/perf.h\n?? tests/fakes/lab3_board.c\n?? tests/test_episode_log.c\n?? tests/test_perf.c\n?? tests/test_sd_spi.c\n?? tools/lab3_memory.py\n?? tools/lab3_metrics.py\n?? tools/lab3_sd_image.py\n?? tools/make_lab3_scenarios.py\n?? tools/prepare_lab3.py\n?? tools/scenarios/\n",
+  "source_id": "1e5da2021d4ec1a6e5f22dc201a0679668f96296015c440a41110288fa2981c3",
+  "files": {
+    "firmware/build/firmware.elf": {
+      "bytes": 555304,
+      "sha256": "c747d07d8b2ab0e8a6f95a218f49cab366ad8103d8e58977d493867b862088f1"
+    },
+    "firmware/build/firmware.hex": {
+      "bytes": 90270,
+      "sha256": "510530895c878a88676b57e4439e785531f91dca0eb92092a188e455bcceb533"
+    },
+    "firmware/build/firmware.bin": {
+      "bytes": 32064,
+      "sha256": "fb68a52bf5e0893bbd5c63f5cf5e850421f9387ccbf18a0d27ed9c1eeafc4e65"
+    },
+    "diagram.json": {
+      "bytes": 4680,
+      "sha256": "4289fb80b4722f0e69bf8365ac1e0a263a5ff18048475222e29204ac8af0d2b8"
+    },
+    "wokwi.toml": {
+      "bytes": 245,
+      "sha256": "8cdc651455332688d2297109ac5284de0ffddf741165490363cc60704a032433"
+    },
+    "local/spinwatch-episodes.img": {
+      "bytes": 1048576,
+      "sha256": "f5fb04aa5b882706b9309e885f19477261336ef76a150c3b4d3489dfac3953ec"
+    }
+  },
+  "conditions": {
+    "MCU": "STM32C031C6",
+    "core_hz": 48000000,
+    "timer": "TIM3 1 MHz, uint32 microseconds",
+    "UART": "115200 8N1",
+    "SPI": "375 kHz init, 3 MHz normal",
+    "RTOS": false
+  },
+  "simulation_run": false,
+  "note": "Pre-run inputs only. This manifest is not execution evidence."
+}

@@ -1,0 +1,134 @@
+{
+  "started": "2026-10-28T15:25:01.849068+02:00",
+  "git_head": "5b19443396c7434248bed204baa4240d52375ad0",
+  "source_id": "1e5da2021d4ec1a6e5f22dc201a0679668f96296015c440a41110288fa2981c3",
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "runs": [
+    {
+      "name": "macos-final",
+      "command": [
+        "make",
+        "test",
+        "sanitize"
+      ],
+      "started": "2026-10-28T15:25:01.874113+02:00",
+      "ended": "2026-10-28T15:25:06.007261+02:00",
+      "exit_code": 0,
+      "log": "docs/metrics/lab3/macos-final.log",
+      "sha256": "5498b56d92685d76e779a02fe4f9b121a3e323f4a25eb915093495dce139c637"
+    },
+    {
+      "name": "linux-final",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "spinwatch-lr3-linux-final",
+        "-v",
+        "/Users/pliffdax/Projects/university/Study/People/Голуб Денис Дмитрович/2026-Fall/SP/Lab01/Work/ToolSafe:/workspace",
+        "-w",
+        "/workspace",
+        "spinwatch-build:lab2",
+        "make",
+        "test",
+        "sanitize"
+      ],
+      "started": "2026-10-28T15:25:06.007517+02:00",
+      "ended": "2026-10-28T15:25:10.338819+02:00",
+      "exit_code": 0,
+      "log": "docs/metrics/lab3/linux-final.log",
+      "sha256": "e427d936c0b88a2486bf251bca78b9a1b3cc3ccef1a6fb18e0b479fdcaedd270"
+    },
+    {
+      "name": "coverage-final",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "spinwatch-lr3-cov-final",
+        "-v",
+        "/Users/pliffdax/Projects/university/Study/People/Голуб Денис Дмитрович/2026-Fall/SP/Lab01/Work/ToolSafe:/workspace",
+        "-w",
+        "/workspace",
+        "spinwatch-build:lab2",
+        "python3",
+        "-B",
+        "tools/coverage.py"
+      ],
+      "started": "2026-10-28T15:25:10.339066+02:00",
+      "ended": "2026-10-28T15:25:11.506950+02:00",
+      "exit_code": 0,
+      "log": "docs/metrics/lab3/coverage-final.log",
+      "sha256": "fdfaf6366ec84dfd972ba11ab5052b3d03b0e8078a1d233e5ed792be12f2b0ad"
+    },
+    {
+      "name": "arm-clean-a",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "spinwatch-lr3-arm-clean-a",
+        "-v",
+        "/Users/pliffdax/Projects/university/Study/People/Голуб Денис Дмитрович/2026-Fall/SP/Lab01/Work/ToolSafe:/workspace",
+        "-w",
+        "/workspace",
+        "spinwatch-build:lab2",
+        "make",
+        "-C",
+        "firmware",
+        "clean",
+        "all"
+      ],
+      "started": "2026-10-28T15:25:11.507209+02:00",
+      "ended": "2026-10-28T15:25:19.372735+02:00",
+      "exit_code": 0,
+      "log": "docs/metrics/lab3/arm-clean-a.log",
+      "sha256": "b74cff730d951c61a83a1af014856830cb2a8dab4dc6d23f707e1ac1468a82b5",
+      "artifacts": {
+        "firmware.elf": "c747d07d8b2ab0e8a6f95a218f49cab366ad8103d8e58977d493867b862088f1",
+        "firmware.hex": "510530895c878a88676b57e4439e785531f91dca0eb92092a188e455bcceb533",
+        "firmware.bin": "fb68a52bf5e0893bbd5c63f5cf5e850421f9387ccbf18a0d27ed9c1eeafc4e65",
+        "firmware.map": "6ac28487344d15fc6f8f5fc4b6670767d202e62b0f2a3a8490b0c9aa2fe1225d"
+      }
+    },
+    {
+      "name": "arm-clean-b",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "spinwatch-lr3-arm-clean-b",
+        "-v",
+        "/Users/pliffdax/Projects/university/Study/People/Голуб Денис Дмитрович/2026-Fall/SP/Lab01/Work/ToolSafe:/workspace",
+        "-w",
+        "/workspace",
+        "spinwatch-build:lab2",
+        "make",
+        "-C",
+        "firmware",
+        "clean",
+        "all"
+      ],
+      "started": "2026-10-28T15:25:19.382299+02:00",
+      "ended": "2026-10-28T15:25:29.180746+02:00",
+      "exit_code": 0,
+      "log": "docs/metrics/lab3/arm-clean-b.log",
+      "sha256": "b74cff730d951c61a83a1af014856830cb2a8dab4dc6d23f707e1ac1468a82b5",
+      "artifacts": {
+        "firmware.elf": "c747d07d8b2ab0e8a6f95a218f49cab366ad8103d8e58977d493867b862088f1",
+        "firmware.hex": "510530895c878a88676b57e4439e785531f91dca0eb92092a188e455bcceb533",
+        "firmware.bin": "fb68a52bf5e0893bbd5c63f5cf5e850421f9387ccbf18a0d27ed9c1eeafc4e65",
+        "firmware.map": "6ac28487344d15fc6f8f5fc4b6670767d202e62b0f2a3a8490b0c9aa2fe1225d"
+      }
+    }
+  ],
+  "ended": "2026-10-28T15:25:29.189650+02:00",
+  "source_id_after": "1e5da2021d4ec1a6e5f22dc201a0679668f96296015c440a41110288fa2981c3",
+  "source_unchanged": true,
+  "two_clean_builds_equal": true,
+  "simulation_run": false
+}
