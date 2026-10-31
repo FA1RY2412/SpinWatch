@@ -1,2 +1,5 @@
 #include <stdint.h>
 uint32_t HAL_GetTick(void);
+static inline uint32_t __get_PRIMASK(void) { return 0; }
+static inline void __disable_irq(void) { }
+static inline void __enable_irq(void) { }

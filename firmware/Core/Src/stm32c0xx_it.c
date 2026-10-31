@@ -22,6 +22,8 @@
 #include "stm32c0xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "board.h"
+#include "perf.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -124,10 +126,12 @@ void PendSV_Handler(void)
   */
 void SysTick_Handler(void)
 {
+  perf_irq_enter();
   /* USER CODE BEGIN SysTick_IRQn 0 */
 
   /* USER CODE END SysTick_IRQn 0 */
   HAL_IncTick();
+  perf_irq_leave();
   /* USER CODE BEGIN SysTick_IRQn 1 */
 
   /* USER CODE END SysTick_IRQn 1 */
@@ -159,4 +163,5 @@ void EXTI4_15_IRQHandler(void)
 /* USER CODE END 1 */
 
 extern UART_HandleTypeDef huart2;
-void USART2_IRQHandler(void) { HAL_UART_IRQHandler(&huart2); }
+void USART2_IRQHandler(void) { perf_irq_enter(); HAL_UART_IRQHandler(&huart2); perf_irq_leave(); }
+void EXTI0_1_IRQHandler(void) { perf_irq_enter(); board_button_irq(); perf_irq_leave(); }

@@ -8,6 +8,8 @@ static bool initialize_adc(void);
 static volatile uint16_t rx_head, rx_tail;
 static volatile bool rx_overflow;
 static uint8_t rx_byte, rx_ring[256];
+static uint32_t rx_lines[16], command_time;
+static volatile unsigned line_head,line_tail;
 static volatile uint16_t tx_head, tx_tail;
 static volatile bool tx_busy, tx_overflow;
 static uint8_t tx_ring[2048];
@@ -122,7 +124,14 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart) {
     if (uart != &huart2) return;
     uint16_t next = (uint16_t)((rx_head + 1u) & 255u);
     if (next == rx_tail) rx_overflow = true;
-    else { rx_ring[rx_head] = rx_byte; rx_head = next; }
+    else {
+        if(rx_byte=='\n') {
+            unsigned next_line=(line_head+1u)&15u;
+            if(next_line==line_tail) rx_overflow=true;
+            else { rx_lines[line_head]=board_micros(); line_head=next_line; }
+        }
+        rx_ring[rx_head] = rx_byte; rx_head = next;
+    }
     (void)HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
 }
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart) {
@@ -132,11 +141,15 @@ int board_get_char(void) {
     if (rx_head == rx_tail) return -1;
     uint8_t value = rx_ring[rx_tail];
     rx_tail = (uint16_t)((rx_tail + 1u) & 255u);
+    if(value=='\n' && line_head!=line_tail) {
+        command_time=rx_lines[line_tail]; line_tail=(line_tail+1u)&15u;
+    }
     return value;
 }
 bool board_rx_overflow(void) {
     uint32_t mask = __get_PRIMASK();
     __disable_irq(); bool value = rx_overflow; rx_overflow = false;
+    if(value) { rx_tail=rx_head; line_tail=line_head; }
     if (!mask) __enable_irq();
     return value;
 }
@@ -188,3 +201,4 @@ static bool initialize_adc(void) {
 }
 
 unsigned board_tx_free(void) { return (unsigned)((tx_tail - tx_head - 1u) & 2047u); }
+uint32_t board_command_time(void) { return command_time; }

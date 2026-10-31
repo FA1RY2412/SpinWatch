@@ -5,7 +5,7 @@
 #define EPISODE_CAPACITY 64u
 #define SESSION_CAPACITY 8u
 typedef enum { WATCH_IDLE, WATCH_ZEROING, WATCH_OBSERVING, WATCH_FAULT } WatchState;
-typedef enum { END_RETURN, END_STOP, END_SENSOR, END_STALE, END_RX, END_TX, END_ZERO } EndReason;
+typedef enum { END_RETURN, END_STOP, END_SENSOR, END_STALE, END_RX, END_TX, END_ZERO, END_STORE } EndReason;
 typedef struct {
     uint32_t session, start_ms, duration_ms;
     int32_t peak_mdps;

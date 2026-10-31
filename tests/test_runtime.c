@@ -1,7 +1,6 @@
 #include "board.h"
 #include "runtime.h"
 #include <assert.h>
-#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 static uint32_t now;static char output[65536];static unsigned used;
@@ -9,10 +8,6 @@ static char input[1024];static unsigned input_at;static bool pressed,led,rx_loss
 static unsigned tx_free=2047;
 static uint16_t raw_adc;static int16_t raw_speed;static uint8_t address=0x68;
 uint32_t HAL_GetTick(void){return now;}
-int runtime_test_printf(const char *format,...){
-    va_list args;va_start(args,format);int n=vsnprintf(output+used,sizeof(output)-used,format,args);va_end(args);
-    assert(n>=0 && used+(unsigned)n<sizeof(output));used+=(unsigned)n;return n;
-}
 static BusResult rd(void *ctx,uint8_t addr,uint8_t reg,uint8_t *data,size_t size){
     (void)ctx;if(addr!=address)return BUS_NACK;
     if(reg==0x75){assert(size==1);*data=0x68;}
@@ -31,7 +26,7 @@ int board_get_char(void){return input[input_at] ? input[input_at++]:-1;}
 bool board_rx_overflow(void){bool v=rx_loss;rx_loss=false;return v;}
 bool board_tx_overflow(void){bool v=tx_loss;tx_loss=false;return v;}
 unsigned board_tx_free(void){return tx_free;}
-int board_put_char(int c){return c;}
+int board_put_char(int c){assert(used+1<sizeof(output));output[used++]=(char)c;output[used]=0;return c;}
 static void run(unsigned ms){for(unsigned i=0;i<ms;i++){++now;runtime_poll();}}
 static void send(const char *s){strcpy(input,s);input_at=0;run((unsigned)strlen(s)/32+1);}
 int main(void){
@@ -57,6 +52,19 @@ int main(void){
     send(long_line);send("status\n");assert(strstr(output,"error line_overflow"));
     tx_loss=true;run(1);send("status\n");assert(strstr(output,"tx=1"));
     adc_valid=false;send("start\nselftest\n");run(60);adc_valid=true;
+    send("store\nstats\n");run(50);
+    assert(strstr(output,"durable=1 pending=0") && strstr(output,"STAT name=imu"));
+    assert(strstr(output,"PERIOD name=imu") && strstr(output,"disabled="));
+    send("journal\n");run(300);
+    assert(strstr(output,"persist seq=1 session=1") && strstr(output,"journal end"));
+    unsigned restart_output=used;
+    runtime_init();send("journal\n");run(300);
+    assert(strstr(output+restart_output,"recovered=1"));
+    assert(strstr(output+restart_output,"persist seq=1 session=1"));
+    send("start\n");run(1010);send("store retry\n");assert(strstr(output,"error retry state"));
+    send("stop\nexport\n");run(20);
+    assert(strstr(output+restart_output,"session id=2"));
+    send("store retry\n");run(300);assert(strstr(output,"store retry ok=1 discarded_pending=0"));
     puts("runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed");
     return 0;
 }
