@@ -1,0 +1,19 @@
+ALGORITHM spinwatch_superloop
+STEP "Ініціалізувати HAL, TIM3, датчики та raw SD"
+CALL "Відновити номери й CRC журналу"
+WHILE "Живлення ввімкнено" DO
+  CALL "До 32 байтів UART і обробка команд"
+  CALL "Кнопка, 1 мс, debounce 30 мс"
+  CALL "Перевірити вік даних Watch"
+  IF "Настав період IMU, 10 мс?" THEN
+    CALL "Прочитати omegaZ, оновити сесію та епізод"
+  END IF
+  IF "Настав період ADC, 50 мс?" THEN
+    CALL "Прочитати межу наступної сесії"
+  END IF
+  CALL "Черга епізодів і один крок запису SD"
+  CALL "Статистики, статус і LED"
+  CALL "Один рядок незмінного RAM-експорту"
+  STEP "Зберегти час і період циклу"
+END WHILE
+END ALGORITHM

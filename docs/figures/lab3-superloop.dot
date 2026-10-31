@@ -1,0 +1,16 @@
+digraph SpinWatch {
+ graph [rankdir=TB, bgcolor="white", pad="0.2", nodesep="0.35", ranksep="0.35"];
+ node [shape=box, fontname="DejaVu Sans", fontsize=16, margin="0.18,0.12", color="#283d4d", penwidth=1.5];
+ edge [color="#283d4d", arrowsize=0.8];
+ boot [label="HAL, TIM3, IMU, ADC, SPI SD"];
+ recover [label="Scan CRC + commit\nВідновити sequence / session"];
+ rx [label="UART: до 32 байтів\nКоманда або помилка RX"];
+ button [label="Кнопка: 1 мс / debounce 30 мс\nWatch: перевірка віку даних"];
+ periodic [label="IMU Z: 10 мс\nADC межа: 50 мс\nЛише коли настав реліз"];
+ storage [label="Черга завершених епізодів\nОдин крок data / busy / commit"];
+ housekeeping [label="Статус 1 с, stats, LED\nПомилки TX / носія"];
+ export [label="RAM snapshot export\nОдин рядок при TX free ≥384"];
+ timing [label="Час задач і початок-початок циклу",shape=box,style=rounded];
+ boot -> recover -> rx -> button -> periodic -> storage -> housekeeping -> export -> timing;
+ timing -> rx [label="наступний прохід",fontname="DejaVu Sans",fontsize=12];
+}

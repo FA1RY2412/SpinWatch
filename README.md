@@ -19,4 +19,6 @@ make coverage
 
 [Вимоги](docs/PRD.md) · [Архітектура](docs/architecture.md) · [Підключення](docs/pinout.md) · [Перевірки](docs/verification.md)
 
-UART 115200 8N1: start, stop, status, export, selftest, imuaddr 0x68/0x69. Історія 64 епізодів і 8 сесій тільки в RAM. FR-12 із постійним носієм належить до ЛР3. Модель не обчислює кут або лінійне прискорення.
+UART 115200 8N1: start, stop, status, export, selftest, imuaddr 0x68/0x69. Історія 64 епізодів і 8 сесій у RAM. Модель не обчислює кут або лінійне прискорення.
+
+ЛР3 у роботі: додано журнал завершених епізодів на окремій raw microSD, CRC/commit/readback, TIM3 і GPIO probes. Команди stats, stats reset, store, journal, store retry. Дві чисті ARM-збірки однакові; сім host suites і sanitizers пройдено. Поточну прошивку ЛР3 ще не запущено у Wokwi: S1/S2/S3, година S2, runtime stack/heap та power-cut залишаються неперевіреними. [Задачі](docs/tasks.md), [фактичні докази й межі](docs/metrics/lab3/README.md), [базова лінія](docs/baseline-lab4.md).
