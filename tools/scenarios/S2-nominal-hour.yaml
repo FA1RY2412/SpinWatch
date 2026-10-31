@@ -1,0 +1,1268 @@
+{
+  "name": "SpinWatch S2-nominal-hour",
+  "version": 1,
+  "author": "SpinWatch",
+  "steps": [
+    {
+      "wait-serial": "raw_sd=1"
+    },
+    {
+      "write-serial": "stats reset\n"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "write-serial": "start\n"
+    },
+    {
+      "wait-serial": "value=observing"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "write-serial": "status\n"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "write-serial": "status\n"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "write-serial": "status\n"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "write-serial": "status\n"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "write-serial": "status\n"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 100
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": -150
+      }
+    },
+    {
+      "delay": "120ms"
+    },
+    {
+      "set-control": {
+        "part-id": "imu",
+        "name": "rotationZ",
+        "value": 0
+      }
+    },
+    {
+      "delay": "59880ms"
+    },
+    {
+      "write-serial": "status\n"
+    },
+    {
+      "delay": "1100ms"
+    },
+    {
+      "write-serial": "stats\n"
+    },
+    {
+      "wait-serial": "LOAD t_us="
+    },
+    {
+      "delay": "150ms"
+    },
+    {
+      "write-serial": "store\n"
+    },
+    {
+      "delay": "100ms"
+    },
+    {
+      "write-serial": "journal\n"
+    },
+    {
+      "delay": "1000ms"
+    }
+  ]
+}

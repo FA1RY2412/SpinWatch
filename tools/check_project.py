@@ -1,7 +1,7 @@
 from pathlib import Path
 import re
 root = Path(__file__).resolve().parents[1]
-allowed = {'watch.h','gyro_z.h','stdint.h','stdbool.h','stddef.h','string.h','limits.h'}
+allowed = {'watch.h','gyro_z.h','episode_log.h','sector_io.h','sd_spi.h','stdint.h','stdbool.h','stddef.h','string.h','limits.h'}
 for folder in ['App','Devices']:
     for path in (root/'firmware'/folder).glob('*.[ch]'):
         text=path.read_text()

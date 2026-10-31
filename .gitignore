@@ -10,3 +10,6 @@ tests/build/
 *.gcno
 *.gcov
 __pycache__/
+
+# Private mutable raw SD images and local run resources
+local/

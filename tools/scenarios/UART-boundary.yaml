@@ -1,0 +1,157 @@
+{
+  "name": "SpinWatch UART-boundary",
+  "version": 1,
+  "author": "SpinWatch",
+  "steps": [
+    {
+      "wait-serial": "raw_sd=1"
+    },
+    {
+      "write-serial": "stats reset\n"
+    },
+    {
+      "write-serial": "stats reset\n"
+    },
+    {
+      "write-serial": "status\n"
+    },
+    {
+      "delay": "3000ms"
+    },
+    {
+      "write-serial": "stats\n"
+    },
+    {
+      "wait-serial": "LOAD t_us="
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "stats reset\n"
+    },
+    {
+      "write-serial": "status\nstatus\n"
+    },
+    {
+      "delay": "3000ms"
+    },
+    {
+      "write-serial": "stats\n"
+    },
+    {
+      "wait-serial": "LOAD t_us="
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "stats reset\n"
+    },
+    {
+      "write-serial": "status\nstatus\nstatus\nstatus\n"
+    },
+    {
+      "delay": "3000ms"
+    },
+    {
+      "write-serial": "stats\n"
+    },
+    {
+      "wait-serial": "LOAD t_us="
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "stats reset\n"
+    },
+    {
+      "write-serial": "status\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\n"
+    },
+    {
+      "delay": "3000ms"
+    },
+    {
+      "write-serial": "stats\n"
+    },
+    {
+      "wait-serial": "LOAD t_us="
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "stats reset\n"
+    },
+    {
+      "write-serial": "status\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\n"
+    },
+    {
+      "delay": "3000ms"
+    },
+    {
+      "write-serial": "stats\n"
+    },
+    {
+      "wait-serial": "LOAD t_us="
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "stats reset\n"
+    },
+    {
+      "write-serial": "status\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\n"
+    },
+    {
+      "delay": "3000ms"
+    },
+    {
+      "write-serial": "stats\n"
+    },
+    {
+      "wait-serial": "LOAD t_us="
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "stats reset\n"
+    },
+    {
+      "write-serial": "status\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\n"
+    },
+    {
+      "delay": "3000ms"
+    },
+    {
+      "write-serial": "stats\n"
+    },
+    {
+      "wait-serial": "LOAD t_us="
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "stats reset\n"
+    },
+    {
+      "write-serial": "status\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\n"
+    },
+    {
+      "delay": "3000ms"
+    },
+    {
+      "write-serial": "stats\n"
+    },
+    {
+      "wait-serial": "LOAD t_us="
+    },
+    {
+      "delay": "500ms"
+    }
+  ]
+}

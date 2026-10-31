@@ -3,4 +3,10 @@ version = 1
 firmware = 'firmware/build/firmware.hex'
 elf = 'firmware/build/firmware.elf'
 vcdFile = 'wokwi.vcd'
-rfc2217ServerPort = 4509
+rfc2217ServerPort = 4593
+
+[[sdcard]]
+part = 'episodes_sd'
+image = 'local/spinwatch-episodes.img'
+size = '8M'
+writeback = true

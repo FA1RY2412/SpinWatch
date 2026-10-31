@@ -1,0 +1,19 @@
+{
+  "name": "SpinWatch recovery-after-restart",
+  "version": 1,
+  "author": "SpinWatch",
+  "steps": [
+    {
+      "wait-serial": "raw_sd=1"
+    },
+    {
+      "write-serial": "store\n"
+    },
+    {
+      "write-serial": "journal\n"
+    },
+    {
+      "delay": "2000ms"
+    }
+  ]
+}

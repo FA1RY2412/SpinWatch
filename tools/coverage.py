@@ -17,16 +17,15 @@ compiler = os.environ.get('CC', 'cc')
 gcov = os.environ.get('GCOV', 'gcov')
 flags = ['-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror']
 includes = [f'-I{root / part}' for part in ['firmware/Devices', 'firmware/App', 'firmware/Platform', 'tests/fakes']]
-portable = ['firmware/Devices/gyro_z.c', 'firmware/App/watch.c']
-suites = ['test_gyro', 'test_watch', 'test_runtime', 'test_capture']
+portable = ['firmware/Devices/gyro_z.c', 'firmware/App/watch.c', 'firmware/App/episode_log.c', 'firmware/Devices/sd_spi.c']
+suites = ['test_gyro', 'test_watch', 'test_runtime', 'test_capture', 'test_episode_log', 'test_sd_spi']
 objects = []
 instrumented = []
-for relative in portable + ['firmware/Platform/runtime.c']:
+for relative in portable + ['firmware/Platform/runtime.c','firmware/Platform/perf.c','firmware/Platform/text_output.c','tests/fakes/lab3_board.c']:
     source = root / relative
     target = output / (source.stem + '.o')
     coverage = ['--coverage'] if relative in portable else []
-    hooks = ['-DRUNTIME_TEST_PRINTF'] if relative == 'firmware/Platform/runtime.c' else []
-    subprocess.run([compiler, *flags, *includes, *coverage, *hooks, '-c', str(source), '-o', str(target)], check=True)
+    subprocess.run([compiler, *flags, *includes, *coverage, '-c', str(source), '-o', str(target)], check=True)
     objects.append(str(target))
     if coverage:
         instrumented.append(target.with_suffix('.gcno'))
@@ -69,7 +68,7 @@ for annotation in sorted(output.glob('*.gcov')):
 totals = {key: sum(item[key] for item in results) for key in ['lines', 'executed', 'branches', 'taken']}
 totals['line_percent'] = round(100 * totals['executed'] / totals['lines'], 2)
 totals['branch_taken_percent'] = round(100 * totals['taken'] / totals['branches'], 2)
-report = {'scope': 'Portable App and Devices only; Board/HAL are excluded', 'files': results, 'totals': totals,
+report = {'scope': 'Watch, GyroZ, EpisodeLog and SD SPI protocol on host fakes; MCU Board/HAL and performance measurement are excluded', 'files': results, 'totals': totals,
           'gate': {'line_percent': 85, 'branch_taken_percent': 70}}
 (output / 'coverage.json').write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report, indent=2))

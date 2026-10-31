@@ -66,6 +66,24 @@
       "attrs": {
         "value": "0"
       }
+    },
+    {
+      "type": "wokwi-microsd-card",
+      "id": "episodes_sd",
+      "top": 280,
+      "left": 520,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "timing",
+      "top": 100,
+      "left": 800,
+      "attrs": {
+        "channelNames": "IMU,BUTTON_ACK,STORE,EXPORT,UART_TX,UART_RX,BUTTON,ADC",
+        "bufferSize": "1000000",
+        "triggerMode": "off"
+      }
     }
   ],
   "connections": [
@@ -211,6 +229,96 @@
       "limit:SIG",
       "nucleo:PA0",
       "purple",
+      []
+    ],
+    [
+      "nucleo:PB3",
+      "episodes_sd:SCK",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:PB4",
+      "episodes_sd:DO",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:PB5",
+      "episodes_sd:DI",
+      "green",
+      []
+    ],
+    [
+      "nucleo:PA8",
+      "episodes_sd:CS",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "episodes_sd:VCC",
+      "red",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "episodes_sd:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PA6",
+      "timing:D0",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA7",
+      "timing:D1",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA9",
+      "timing:D2",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA10",
+      "timing:D3",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA2",
+      "timing:D4",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA3",
+      "timing:D5",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA1",
+      "timing:D6",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA4",
+      "timing:D7",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "timing:GND",
+      "black",
       []
     ]
   ],
