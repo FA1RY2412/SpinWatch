@@ -1,0 +1,29 @@
+{
+  "observing_start_ms": 5782,
+  "hour_target_ms": 3605782,
+  "first_observing_status_ms": 5990,
+  "last_observing_status_ms": 3611015,
+  "attempts": 60,
+  "confirmed_episodes": 58,
+  "wrong_window_action_indices": [
+    45,
+    46
+  ],
+  "prior_status_offset_ms_min_max": [
+    -792,
+    23221
+  ],
+  "durable": 58,
+  "fault_after_journal": "END_STALE (reason=3); temporal association, cause unproven",
+  "statistics": [
+    "STAT name=rx n=2 min_us=13000 avg_us=15000 max_us=17000",
+    "STAT name=button n=3585248 min_us=0 avg_us=0 max_us=1000",
+    "STAT name=imu n=360387 min_us=0 avg_us=990 max_us=3000",
+    "STAT name=adc n=72109 min_us=0 avg_us=0 max_us=0",
+    "STAT name=store n=2383 min_us=0 avg_us=1721 max_us=25000",
+    "STAT name=export n=0 min_us=0 avg_us=0 max_us=0",
+    "STAT name=house n=3728 min_us=0 avg_us=3873 max_us=5000",
+    "STAT name=loop n=51376625 min_us=0 avg_us=70 max_us=36000",
+    "STAT name=command n=5 min_us=1000 avg_us=7000 max_us=13000"
+  ]
+}

@@ -7,3 +7,9 @@ d2c2c3e0ed20da98bc7ea5db5d73d4b63fee169f02dddbf0da06909a498fc44e  docs/captures/
 3940e2432a4df492b5938c7d3627076bffe6e0ef3e79950304abb7527467b64b  docs/captures/lab3/final/uart-trial.json
 3a1fc432136330d02cbee344d36c2c857cb7c689438e401ee134efdea865d9d6  docs/captures/lab3/final/uart.uart.txt
 b4c6efa3c7bda58e6f9d5274cc586649ca70c03446f47361f4cf16d8ee63928a  docs/captures/lab3/final/uart.vcd
+d01f8b2c4fb0d84c48580b5c7b52e96a57955bb298556f206d1f2477b103ffed  docs/captures/lab3/final/s3.uart.txt
+6e703ccf332b64949fb4d7173fa400a900fe96d51367f7d9e92a2c1bddfa9835  docs/captures/lab3/final/s3-commands.ndjson
+3ba27dedac1869fce67265b0c8c492eb589709d11be3b42296f4eeb0b0bac433  docs/captures/lab3/final/s3-schedule.ndjson
+cdd1cbe5ab0274ebf5d1a27588c8856dbdba2cb4c9070f8b4ffcba1e8b9e00b9  docs/captures/lab3/final/s2-hour-actions.ndjson
+e14b6b404e2c96c913f2c71434b85b7ca2015c1e81d9d20e53469d54e2134797  docs/captures/lab3/final/s2-hour-summary.json
+67849a2215a1cbceb5705d9614ec075a788895623e1101b636b4357c21a13443  docs/captures/lab3/final/s1-pilot.uart.txt
