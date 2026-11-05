@@ -29,7 +29,8 @@ OPT = -Os
 # paths
 #######################################
 # Build path
-BUILD_DIR = build
+BUILD_DIR ?= build
+RTOS ?= 1
 
 ######################################
 # source
@@ -37,7 +38,10 @@ BUILD_DIR = build
 # C sources
 C_SOURCES =  \
 Devices/gyro_z.c \
+Devices/i2c_session.c \
 Platform/board.c \
+Platform/limit_input.c \
+Platform/tx_queue.c \
 Platform/runtime.c \
 Platform/board_lab3.c \
 Platform/perf.c \
@@ -162,6 +166,19 @@ LIBDIR =
 LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections,--print-memory-usage
 
 # default action: build all
+.DEFAULT_GOAL := all
+ifeq ($(RTOS),1)
+C_SOURCES := $(filter-out Platform/runtime.c,$(C_SOURCES)) Platform/rtos_runtime.c Platform/rtos_clock.c Platform/rtos_experiments.c Platform/priority_tx.c \
+Middlewares/FreeRTOS/tasks.c Middlewares/FreeRTOS/queue.c Middlewares/FreeRTOS/list.c \
+Middlewares/FreeRTOS/portable/GCC/ARM_CM0/port.c Middlewares/FreeRTOS/portable/GCC/ARM_CM0/portasm.c \
+Middlewares/FreeRTOS/portable/MemMang/heap_4.c
+C_INCLUDES += -IMiddlewares/FreeRTOS/include -IMiddlewares/FreeRTOS/portable/GCC/ARM_CM0
+C_DEFS += -DSPINWATCH_RTOS $(RTOS_DEFS)
+CFLAGS += -flto
+LDFLAGS += -flto -fstack-usage -Wstack-usage=512 -save-temps -Wl,--defsym=__spinwatch_rtos=1
+$(BUILD_DIR)/port.o: CFLAGS += -DSysTick_Handler=xPortSysTickHandler
+$(BUILD_DIR)/port.o $(BUILD_DIR)/portasm.o: CFLAGS += -fno-lto
+endif
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
 
 

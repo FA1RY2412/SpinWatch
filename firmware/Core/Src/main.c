@@ -103,8 +103,14 @@ int main(void)
   MX_I2C1_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
+#ifndef SPINWATCH_RTOS
   setvbuf(stdout, NULL, _IONBF, 0);
+#endif
   runtime_init();
+#ifdef SPINWATCH_RTOS
+  extern void runtime_start(void);
+  runtime_start();
+#endif
   /* USER CODE END 2 */
 
   /* Infinite loop */

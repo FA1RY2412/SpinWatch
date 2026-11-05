@@ -5,11 +5,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     libc6-dev \
     python3 \
+    python3-pip \
+    python3-venv \
+    sigrok-cli=0.7.2-1build2 \
     make \
     gcc-arm-none-eabi \
     binutils-arm-none-eabi \
     libnewlib-arm-none-eabi \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv /opt/spinwatch-tools && /opt/spinwatch-tools/bin/pip install --no-cache-dir gcovr==8.6
+ENV PATH="/opt/spinwatch-tools/bin:${PATH}"
 
 WORKDIR /workspace

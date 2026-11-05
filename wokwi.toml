@@ -1,12 +1,12 @@
 [wokwi]
 version = 1
-firmware = 'firmware/build/firmware.hex'
-elf = 'firmware/build/firmware.elf'
-vcdFile = 'wokwi.vcd'
+firmware = "docs/firmware/lab4/firmware.hex"
+elf = "docs/firmware/lab4/firmware.elf"
+vcdFile = 'local/demo/recording.vcd'
 rfc2217ServerPort = 4593
 
 [[sdcard]]
 part = 'episodes_sd'
-image = 'local/spinwatch-episodes.img'
+image = "sim/lab4-demo/spinwatch-episodes.img"
 size = '8M'
 writeback = true

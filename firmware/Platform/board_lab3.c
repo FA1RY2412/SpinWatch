@@ -1,10 +1,15 @@
 #include "board.h"
 #include "main.h"
 #include "sd_spi.h"
+#ifdef SPINWATCH_RTOS
+#include "rtos_support.h"
+#endif
 static volatile uint32_t button_time;
 static SDCard card;
 static bool spi_error;
-extern uint32_t _estack, _Min_Stack_Size;
+static uint32_t spi_timeout;
+uint32_t board_storage_diagnostic(void) { return spi_timeout; }
+extern uint8_t _estack, _Min_Stack_Size;
 void board_stack_paint(void) {
     uint32_t *p=(uint32_t *)((uintptr_t)&_estack-(uintptr_t)&_Min_Stack_Size);
     uint32_t *end=(uint32_t *)__get_MSP()-16;
@@ -12,7 +17,7 @@ void board_stack_paint(void) {
 }
 uint32_t board_stack_used(void) {
     uint32_t *p=(uint32_t *)((uintptr_t)&_estack-(uintptr_t)&_Min_Stack_Size);
-    while(p<&_estack && *p==0xdeadbeefu) ++p;
+    while(p<(uint32_t *)&_estack && *p==0xdeadbeefu) ++p;
     return (uint32_t)((uintptr_t)&_estack-(uintptr_t)p);
 }
 void board_clock_init(void) {
@@ -30,17 +35,49 @@ uint32_t board_micros(void) {
 void board_button_irq(void) {
     if(EXTI->RPR1&GPIO_PIN_1) { button_time=board_micros(); EXTI->RPR1=GPIO_PIN_1; }
     if(EXTI->FPR1&GPIO_PIN_1) EXTI->FPR1=GPIO_PIN_1;
+#ifdef SPINWATCH_RTOS
+    rtos_button_wake();
+#endif
 }
 uint32_t board_button_time(void) { return button_time; }
 void board_probe(unsigned pin, bool high) {
     GPIOA->BSRR=1u<<(pin+(high?0:16));
 }
 static uint8_t exchange(uint8_t value) {
-    uint32_t start=HAL_GetTick();
-    while(!(SPI1->SR&SPI_SR_TXE)) if((uint32_t)(HAL_GetTick()-start)>2u) { spi_error=true; return 255; }
+#ifdef SPINWATCH_RTOS
+    /* One SPI byte is a bounded non-preemptible register transaction. The
+       sector remains preemptible between bytes; HAL timeouts cannot run
+       while IRQs are masked, so the failure path has a finite spin budget. */
+    uint32_t mask=__get_PRIMASK();
+    __disable_irq();
+    unsigned budget=4096;
+    while(!(SPI1->SR&SPI_SR_TXE) && --budget) {}
+    if(!budget) {
+        spi_timeout=0x30000000u|SPI1->SR; spi_error=true;
+        if(!mask) __enable_irq();
+        return 255;
+    }
     *(volatile uint8_t *)&SPI1->DR=value;
-    while(!(SPI1->SR&SPI_SR_RXNE)) if((uint32_t)(HAL_GetTick()-start)>2u) { spi_error=true; return 255; }
+    budget=4096;
+    while(!(SPI1->SR&SPI_SR_RXNE) && --budget) {}
+    uint8_t result;
+    if(!budget) { spi_timeout=0x40000000u|SPI1->SR; spi_error=true; result=255; }
+    else result=*(volatile uint8_t *)&SPI1->DR;
+    if(!mask) __enable_irq();
+    return result;
+#else
+    uint32_t start=HAL_GetTick();
+    while(!(SPI1->SR&SPI_SR_TXE)) if((uint32_t)(HAL_GetTick()-start)>2u && !(SPI1->SR&SPI_SR_TXE)) {
+        spi_timeout=0x10000000u|((HAL_GetTick()-start)<<16)|SPI1->SR;
+        spi_error=true; return 255;
+    }
+    *(volatile uint8_t *)&SPI1->DR=value;
+    while(!(SPI1->SR&SPI_SR_RXNE)) if((uint32_t)(HAL_GetTick()-start)>2u && !(SPI1->SR&SPI_SR_RXNE)) {
+        spi_timeout=0x20000000u|((HAL_GetTick()-start)<<16)|SPI1->SR;
+        spi_error=true; return 255;
+    }
     return *(volatile uint8_t *)&SPI1->DR;
+#endif
 }
 static void select_card(bool active) {
     if(!active) {

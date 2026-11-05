@@ -55,8 +55,8 @@ ENTRY(Reset_Handler)
 /* Highest address of the user mode stack */
 _estack = ORIGIN(RAM) + LENGTH(RAM);    /* end of RAM */
 /* Generate a link error if heap and stack don't fit into RAM */
-_Min_Heap_Size = 0x200;      /* required amount of heap  */
-_Min_Stack_Size = 0x800; /* painted MSP reserve, measured in Lab03 */
+_Min_Heap_Size = DEFINED(__spinwatch_rtos) ? 0 : 0x200;
+_Min_Stack_Size = DEFINED(__spinwatch_rtos) ? 0x300 : 0x800;
 
 /* Specify the memory areas */
 MEMORY

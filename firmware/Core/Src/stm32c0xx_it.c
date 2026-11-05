@@ -24,6 +24,11 @@
 /* USER CODE BEGIN Includes */
 #include "board.h"
 #include "perf.h"
+#ifdef SPINWATCH_RTOS
+#include "rtos_support.h"
+#define perf_irq_enter rtos_irq_enter
+#define perf_irq_leave rtos_irq_leave
+#endif
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -85,6 +90,10 @@ void NMI_Handler(void)
   */
 void HardFault_Handler(void)
 {
+#ifdef SPINWATCH_RTOS
+  extern void rtos_hardfault(void);
+  rtos_hardfault();
+#endif
   /* USER CODE BEGIN HardFault_IRQn 0 */
 
   /* USER CODE END HardFault_IRQn 0 */
@@ -98,6 +107,7 @@ void HardFault_Handler(void)
 /**
   * @brief This function handles System service call via SWI instruction.
   */
+#ifndef SPINWATCH_RTOS
 void SVC_Handler(void)
 {
   /* USER CODE BEGIN SVC_IRQn 0 */
@@ -136,6 +146,16 @@ void SysTick_Handler(void)
 
   /* USER CODE END SysTick_IRQn 1 */
 }
+#else
+extern void xPortSysTickHandler(void);
+void SysTick_Handler(void) {
+  rtos_irq_enter();
+  rtos_tick_begin();
+  xPortSysTickHandler();
+  rtos_tick_end();
+  rtos_irq_leave();
+}
+#endif
 
 /******************************************************************************/
 /* STM32C0xx Peripheral Interrupt Handlers                                    */
@@ -163,5 +183,5 @@ void EXTI4_15_IRQHandler(void)
 /* USER CODE END 1 */
 
 extern UART_HandleTypeDef huart2;
-void USART2_IRQHandler(void) { perf_irq_enter(); HAL_UART_IRQHandler(&huart2); perf_irq_leave(); }
+void USART2_IRQHandler(void) { perf_irq_enter(); board_uart_rx_irq(); HAL_UART_IRQHandler(&huart2); perf_irq_leave(); }
 void EXTI0_1_IRQHandler(void) { perf_irq_enter(); board_button_irq(); perf_irq_leave(); }

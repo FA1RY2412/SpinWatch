@@ -2,6 +2,9 @@
 #include "board.h"
 #include <stdarg.h>
 #include <limits.h>
+#ifdef SPINWATCH_RTOS
+#include "rtos_support.h"
+#endif
 static void number(unsigned long value, unsigned base, unsigned width) {
     char digits[sizeof(unsigned long)*CHAR_BIT];
     unsigned n=0;
@@ -14,6 +17,9 @@ static void number(unsigned long value, unsigned base, unsigned width) {
     while(n) board_put_char(digits[--n]);
 }
 void text_output(const char *format, ...) {
+#ifdef SPINWATCH_RTOS
+    rtos_output_lock(format);
+#endif
     va_list args; va_start(args,format);
     while(*format) {
         if(*format++!='%') { board_put_char(format[-1]); continue; }
@@ -41,4 +47,7 @@ void text_output(const char *format, ...) {
         }
     }
     va_end(args);
+#ifdef SPINWATCH_RTOS
+    rtos_output_unlock();
+#endif
 }

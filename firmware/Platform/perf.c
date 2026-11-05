@@ -9,18 +9,24 @@ static uint32_t epoch,began,irq_start;
 static volatile bool foreground;
 static volatile unsigned depth;
 void perf_reset(void) {
+    uint32_t mask=__get_PRIMASK(); __disable_irq();
     memset(perf_stats,0,sizeof(perf_stats));
     perf_imu_period=(PerfPeriod){0}; perf_adc_period=(PerfPeriod){0};
-    uint32_t mask=__get_PRIMASK(); __disable_irq();
     busy_us=0; epoch=board_micros();
     if(foreground) began=epoch;
     if(!mask) __enable_irq();
 }
 void perf_add(PerfTask task, uint32_t us) {
+#ifdef SPINWATCH_RTOS
+    uint32_t mask=__get_PRIMASK(); __disable_irq();
+#endif
     PerfStat *s=&perf_stats[task];
     if(!s->n || us<s->min) s->min=us;
     if(us>s->max) s->max=us;
     ++s->n; s->sum+=us;
+#ifdef SPINWATCH_RTOS
+    if(!mask) __enable_irq();
+#endif
 }
 void perf_period(PerfPeriod *s, uint32_t now, uint32_t period) {
     if(s->valid) {
