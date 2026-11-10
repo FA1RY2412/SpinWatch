@@ -1,1 +1,5 @@
+# pyserial 3.5: BSD-3-Clause; vcdvcd 2.3.5: Artistic 1.0 or GPL-1.0-or-later.
+# gcovr 8.6: BSD-3-Clause; used in the Docker image for GCC coverage reports.
 pyserial==3.5
+vcdvcd==2.3.5
+gcovr==8.6
