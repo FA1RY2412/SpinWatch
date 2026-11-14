@@ -6,15 +6,15 @@
     {
       "type": "board-st-nucleo-c031c6",
       "id": "nucleo",
-      "top": 30,
-      "left": 20,
+      "top": 71,
+      "left": 405,
       "attrs": {}
     },
     {
       "type": "wokwi-mpu6050",
       "id": "imu",
-      "top": -100,
-      "left": 290,
+      "top": -115,
+      "left": 155,
       "attrs": {
         "accelZ": "1"
       }
@@ -22,8 +22,8 @@
     {
       "type": "wokwi-resistor",
       "id": "r1",
-      "top": -160,
-      "left": 150,
+      "top": -98,
+      "left": 310,
       "attrs": {
         "value": "4700"
       }
@@ -31,8 +31,8 @@
     {
       "type": "wokwi-resistor",
       "id": "r2",
-      "top": -130,
-      "left": 150,
+      "top": -59,
+      "left": 310,
       "attrs": {
         "value": "4700"
       }
@@ -40,8 +40,8 @@
     {
       "type": "wokwi-logic-analyzer",
       "id": "logic",
-      "top": -100,
-      "left": 520,
+      "top": 88,
+      "left": 55,
       "attrs": {
         "channelNames": "SCL,SDA,UART_TX,BUTTON,ADC_MARK,LED,UART_RX",
         "bufferSize": "4000000",
@@ -51,8 +51,8 @@
     {
       "type": "wokwi-pushbutton",
       "id": "button",
-      "top": 200,
-      "left": 290,
+      "top": 345,
+      "left": 225,
       "attrs": {
         "color": "blue",
         "bounce": "1"
@@ -61,8 +61,8 @@
     {
       "type": "wokwi-potentiometer",
       "id": "limit",
-      "top": 60,
-      "left": 290,
+      "top": 180,
+      "left": 175,
       "attrs": {
         "value": "0"
       }
@@ -70,15 +70,15 @@
     {
       "type": "wokwi-microsd-card",
       "id": "episodes_sd",
-      "top": 280,
-      "left": 520,
+      "top": 345,
+      "left": 745,
       "attrs": {}
     },
     {
       "type": "wokwi-logic-analyzer",
       "id": "timing",
-      "top": 100,
-      "left": 800,
+      "top": 115,
+      "left": 770,
       "attrs": {
         "channelNames": "IMU,BUTTON_ACK,STORE,EXPORT,UART_TX,UART_RX,BUTTON,ADC",
         "bufferSize": "1000000",

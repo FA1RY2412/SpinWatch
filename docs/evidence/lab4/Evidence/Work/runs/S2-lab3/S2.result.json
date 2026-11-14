@@ -1,0 +1,149 @@
+{
+  "pid": 61106,
+  "started": "2026-11-14T14:57:43.099867+02:00",
+  "connected": true,
+  "commands": [
+    {
+      "command": "stats",
+      "reason": "initial heap/stack/period sample",
+      "at_mcu_ms": 20091,
+      "host_monotonic": 27.880935916
+    },
+    {
+      "command": "stats",
+      "reason": "first three model minutes",
+      "at_mcu_ms": 180091,
+      "host_monotonic": 187.874936916
+    },
+    {
+      "command": "status",
+      "reason": "MCU schedule",
+      "at_mcu_ms": 1200091,
+      "host_monotonic": 1207.840915666
+    },
+    {
+      "command": "status",
+      "reason": "MCU schedule",
+      "at_mcu_ms": 2400091,
+      "host_monotonic": 2408.791343666
+    },
+    {
+      "command": "stats",
+      "reason": "final counters after measured interval",
+      "at_mcu_ms": 3608091,
+      "host_monotonic": 3616.750453833
+    },
+    {
+      "command": "store",
+      "reason": "final journal state",
+      "at_mcu_ms": 3608091,
+      "host_monotonic": 3616.750992333
+    }
+  ],
+  "boot_count": 1,
+  "faults": [],
+  "status_count": 3607,
+  "max_status_gap_ms": 1000,
+  "start_ms": 4121,
+  "last_ms": 3608091,
+  "observing_start_ms": 4121,
+  "non_observing": [
+    {
+      "ms": 4091,
+      "state": "zeroing"
+    }
+  ],
+  "stats_completed": 3,
+  "store_rows": 5,
+  "os_cost_rows": 0,
+  "done": true,
+  "banner": "SpinWatch build=def105f3bc742e17b9ec2c84822faa225249678d7d46912a39ec5881b06a5819 ready ms=3090 timer=HAL_ms_quantized raw_sd=1",
+  "last_store": "STORE t_us=3608153000 phase=2 next=164 recovered=128 durable=60 pending=0 corrupt=0 rejected=0 errors=0 overwritten=35",
+  "last_state": "observing",
+  "interval_ms": 3603970,
+  "validated_end_ms": 3608091,
+  "validated_interval_ms": 3603970,
+  "final_metrics_complete": true,
+  "ended": "2026-11-14T15:58:00.319687+02:00",
+  "elapsed_host_seconds": 3610.214072958,
+  "uart_sha256": "779051ff13409c26c86b477dbd7594359c8f292d583baa0416e338b444e4ce1b",
+  "continuous_interval_valid": true,
+  "functional_errors_present": false,
+  "nominal_observation_valid": true,
+  "final_validation": {
+    "firmware_sha256": "929a446a32fc6502f901000e2887f1605fe8d0f20cd4a7917cc12ee5e34a17b5",
+    "input_hashes_unchanged": true,
+    "continuous_mcu_interval_ms": 3603970,
+    "clock_continuity_valid": true,
+    "nominal_observation_valid": true,
+    "final_metrics_complete": true,
+    "sd_valid_records_after_stop": 128,
+    "sd_invalid_nonempty_slots": [],
+    "sd_sequences_unique": true,
+    "os_heap_samples": [],
+    "os_heap_same_free_across_samples": null,
+    "c_heap_peak_samples": [
+      0,
+      0,
+      0
+    ],
+    "c_heap_nongrowing": true,
+    "counter_and_period_samples": [
+      {
+        "name": "imu",
+        "jitter_min_us": -9000,
+        "jitter_max_us": 15000,
+        "missed": 2,
+        "disabled": 0
+      },
+      {
+        "name": "adc",
+        "jitter_min_us": -15000,
+        "jitter_max_us": 15000,
+        "missed": 0,
+        "disabled": 0
+      },
+      {
+        "name": "imu",
+        "jitter_min_us": -9000,
+        "jitter_max_us": 15000,
+        "missed": 4,
+        "disabled": 0
+      },
+      {
+        "name": "adc",
+        "jitter_min_us": -15000,
+        "jitter_max_us": 15000,
+        "missed": 0,
+        "disabled": 0
+      },
+      {
+        "name": "imu",
+        "jitter_min_us": -9000,
+        "jitter_max_us": 15000,
+        "missed": 61,
+        "disabled": 0
+      },
+      {
+        "name": "adc",
+        "jitter_min_us": -15000,
+        "jitter_max_us": 15000,
+        "missed": 0,
+        "disabled": 0
+      }
+    ],
+    "vcd": {
+      "sha256": "638153ef6cdda4ebf7dfcdb4fa6d3273f535b6b7442f7cc05942fc64c32c1174",
+      "end_ns": 3688968217575,
+      "transitions": {
+        "IMU": 737065,
+        "STORE": 5085,
+        "EPISODE": 127
+      }
+    },
+    "limits": [
+      "Model timing; no physical oscillator or SD FTL guarantee.",
+      "SD writeback occurs after the selected interval; records must be matched by their MCU timestamps."
+    ]
+  }
+}

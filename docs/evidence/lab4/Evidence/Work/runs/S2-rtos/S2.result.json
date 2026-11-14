@@ -1,0 +1,208 @@
+{
+  "pid": 94994,
+  "started": "2026-11-14T16:00:56.336114+02:00",
+  "connected": true,
+  "commands": [
+    {
+      "command": "stats",
+      "reason": "initial heap/stack/period sample",
+      "at_mcu_ms": 20400,
+      "host_monotonic": 28.2676835
+    },
+    {
+      "command": "tasks",
+      "reason": "post-init runtime/heap/stack",
+      "at_mcu_ms": 21400,
+      "host_monotonic": 29.269412916
+    },
+    {
+      "command": "stats",
+      "reason": "first three model minutes",
+      "at_mcu_ms": 180401,
+      "host_monotonic": 189.311390041
+    },
+    {
+      "command": "tasks",
+      "reason": "three-minute runtime/heap/stack",
+      "at_mcu_ms": 181401,
+      "host_monotonic": 190.313314333
+    },
+    {
+      "command": "status",
+      "reason": "MCU schedule",
+      "at_mcu_ms": 1200401,
+      "host_monotonic": 1209.305787083
+    },
+    {
+      "command": "status",
+      "reason": "MCU schedule",
+      "at_mcu_ms": 2400401,
+      "host_monotonic": 2409.290129333
+    },
+    {
+      "command": "stats",
+      "reason": "final counters after measured interval",
+      "at_mcu_ms": 3608401,
+      "host_monotonic": 3617.393116208
+    },
+    {
+      "command": "store",
+      "reason": "final journal state",
+      "at_mcu_ms": 3608401,
+      "host_monotonic": 3617.394211166
+    },
+    {
+      "command": "tasks",
+      "reason": "final runtime/stack/heap",
+      "at_mcu_ms": 3608401,
+      "host_monotonic": 3617.394390583
+    }
+  ],
+  "boot_count": 1,
+  "faults": [],
+  "status_count": 3607,
+  "max_status_gap_ms": 1001,
+  "start_ms": 4423,
+  "last_ms": 3608401,
+  "observing_start_ms": 4423,
+  "non_observing": [
+    {
+      "ms": 4400,
+      "state": "zeroing"
+    }
+  ],
+  "stats_completed": 3,
+  "store_rows": 5,
+  "os_cost_rows": 9,
+  "done": true,
+  "banner": "SpinWatch build=970b8dcb094b7e5c9bd44de8086dd17ad9719833e1424807595d26eafda96083 ready ms=3400 timer=HAL_ms_quantized raw_sd=1",
+  "last_store": "STORE t_us=3608625000 phase=2 next=164 recovered=128 durable=60 pending=0 corrupt=0 rejected=0 errors=0 overwritten=35",
+  "last_state": "observing",
+  "interval_ms": 3603978,
+  "tasks": {
+    "name=control": "TASK name=control runtime_us=887979000 irq_us=14026000 pure_us=873953000 stack_reserved=704 stack_free_min=376",
+    "name=console": "TASK name=console runtime_us=536234000 irq_us=13625000 pure_us=522609000 stack_reserved=896 stack_free_min=428",
+    "name=writer": "TASK name=writer runtime_us=331568000 irq_us=1374000 pure_us=330194000 stack_reserved=576 stack_free_min=340",
+    "name=idle": "TASK name=idle runtime_us=1849279000 irq_us=252605000 pure_us=1596674000 stack_reserved=256 stack_free_min=172"
+  },
+  "last_os_heap": "OS_HEAP total=3456 free=208 min_free=208 queue_lost=0 switches=13256796 tick_hz=1000 msp_reserved=768 wall_us=3605060000 active_permille=558",
+  "validated_end_ms": 3608401,
+  "validated_interval_ms": 3603978,
+  "final_metrics_complete": true,
+  "ended": "2026-11-14T17:01:14.310986+02:00",
+  "elapsed_host_seconds": 3611.486609291,
+  "uart_sha256": "661ce912e0522028290e75f4e9afb25cb02e42dbba7a325734199cf6bc5c63e3",
+  "continuous_interval_valid": true,
+  "functional_errors_present": false,
+  "nominal_observation_valid": true,
+  "final_validation": {
+    "firmware_sha256": "4535b9aa8bf816ff7d743742acd3a486280a30c4de37f1a8cacf0734dfd7f626",
+    "input_hashes_unchanged": true,
+    "continuous_mcu_interval_ms": 3603978,
+    "clock_continuity_valid": true,
+    "nominal_observation_valid": true,
+    "final_metrics_complete": true,
+    "sd_valid_records_after_stop": 128,
+    "sd_invalid_nonempty_slots": [],
+    "sd_sequences_unique": true,
+    "os_heap_samples": [
+      {
+        "total": 3456,
+        "free": 208,
+        "min_free": 208,
+        "queue_lost": 0,
+        "switches": 66094,
+        "tick_hz": 1000,
+        "msp_reserved": 768,
+        "wall_us": 18023000,
+        "active_permille": 653
+      },
+      {
+        "total": 3456,
+        "free": 208,
+        "min_free": 208,
+        "queue_lost": 0,
+        "switches": 654571,
+        "tick_hz": 1000,
+        "msp_reserved": 768,
+        "wall_us": 178033000,
+        "active_permille": 593
+      },
+      {
+        "total": 3456,
+        "free": 208,
+        "min_free": 208,
+        "queue_lost": 0,
+        "switches": 13256796,
+        "tick_hz": 1000,
+        "msp_reserved": 768,
+        "wall_us": 3605060000,
+        "active_permille": 558
+      }
+    ],
+    "os_heap_same_free_across_samples": true,
+    "c_heap_peak_samples": [
+      0,
+      0,
+      0
+    ],
+    "c_heap_nongrowing": true,
+    "counter_and_period_samples": [
+      {
+        "name": "imu",
+        "jitter_min_us": -4000,
+        "jitter_max_us": 10000,
+        "missed": 1,
+        "disabled": 0
+      },
+      {
+        "name": "adc",
+        "jitter_min_us": -7000,
+        "jitter_max_us": 7000,
+        "missed": 0,
+        "disabled": 0
+      },
+      {
+        "name": "imu",
+        "jitter_min_us": -6000,
+        "jitter_max_us": 10000,
+        "missed": 1,
+        "disabled": 0
+      },
+      {
+        "name": "adc",
+        "jitter_min_us": -7000,
+        "jitter_max_us": 7000,
+        "missed": 0,
+        "disabled": 0
+      },
+      {
+        "name": "imu",
+        "jitter_min_us": -7000,
+        "jitter_max_us": 17000,
+        "missed": 2,
+        "disabled": 0
+      },
+      {
+        "name": "adc",
+        "jitter_min_us": -20000,
+        "jitter_max_us": 20000,
+        "missed": 0,
+        "disabled": 0
+      }
+    ],
+    "vcd": {
+      "sha256": "3dca1cc3ced107b43a7bc5c424f48ab6535810f150994d689980ba4448f63c81",
+      "end_ns": 3700458402075,
+      "transitions": {
+        "IMU": 739407,
+        "STORE": 5085,
+        "EPISODE": 127
+      }
+    },
+    "limits": [
+      "Model timing; no physical oscillator or SD FTL guarantee.",
+      "SD writeback occurs after the selected interval; records must be matched by their MCU timestamps."
+    ]
+  }
+}
