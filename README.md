@@ -1,23 +1,22 @@
-# ToolSafe
+# SpinWatch
 
-Інтегрований прототип спостереження: MPU6050, PIR, аналоговий LDR. Режими та трактування подій описано в [PRD](docs/PRD.md); жоден сигнал не встановлює особу чи намір людини.
+Голуб Денис Дмитрович, ІО-32. Стенд знакової кутової швидкості Z на STM32C031C6. Кнопка керує сесією, потенціометр фіксує межу 30..180 °/с, MPU6050 дає швидкість. Калібровка нуля й гістерезис утворюють епізоди з тривалістю та знаком піка.
 
-[Звіт ЛР2](docs/lab2/report.pdf) · [Pinout](docs/pinout.md) · [Архітектура](docs/architecture.md) · [Власні захвати](docs/captures/README.md)
+Ubuntu 24.04, Docker, STM32 HAL, Wokwi.
 
-Середовище: Ubuntu 24.04, Docker, STM32 HAL, Wokwi. Відкрити корінь проєкту у VS Code, зібрати та виконати Wokwi: Start Simulator. Схема diagram.json; firmware.hex/elf у firmware/build. Базовий CubeMX .ioc описує Core; додаткові ADC/GPIO налаштовані в Platform/board.c.
+Код і host-тести перевірені; дві чисті ARM-збірки відтворюються. Реальний запуск Wokwi 27.10.2026 підтвердив I2C, UART, кнопку, ADC, LED, зміну знака та відмову датчика. [Захвати й сценарій](docs/captures/README.md) прив'язані до SHA прошивки.
+
+[Звіт ЛР1](docs/lab1/ІО-32_Денис_Голуб_Лабораторна_робота_1.pdf) · [Звіт ЛР2](docs/lab2/ІО-32_Денис_Голуб_Лабораторна_робота_2.pdf)
+
+Матеріали до відео: [ЛР1](docs/lab1/ІО-32_Денис_Голуб_Лабораторна_робота_1_текст_відео.txt), [ЛР2](docs/lab2/ІО-32_Денис_Голуб_Лабораторна_робота_2_текст_відео.txt).
 
 ```sh
 make build
 make test
-make test-linux
-make coverage
 make sanitize
+make coverage
 ```
 
-UART 115200 8N1, команди `selftest`, `status`, `calibrate`, `mode`, `ack`, `imuaddr 0x68`, `imuaddr 0x69`. Після початкового фону очікуються IMU valid, Z 1000 mg, ADC valid, PIR 0. Калібрування робити у спокої. Відмова адреси не зупиняє інші сенсори.
+[Вимоги](docs/PRD.md) · [Архітектура](docs/architecture.md) · [Підключення](docs/pinout.md) · [Перевірки](docs/verification.md)
 
-На власних записах 15.10.2026: SCL 100 кГц, період IMU 19.999 мс, період ADC 20.000 мс. Coverage App+Devices 95.06% рядків, 76.09% гілок; Board/HAL не входять. [CI інтеграційного коміту](https://github.com/FA1RY2412/ToolSafe/actions/runs/38725964518).
-
-VCD/SR/PVS і SHA256 зберігаються у docs/captures; окремий `.origin.json` фіксує абсолютний offset кожного вікна. Повні VCD стиснені без втрат. Скриншоти у docs/lab2/figures походять із власного виконання Wokwi/PulseView. Для UART є також текстовий декод wire-uart.txt. Розрахунковий бюджет живлення та межі моделі відокремлено від вимірювань.
-
-ЛР2 передається гілкою feature/lab-2 і тегом lab2; pull request у main створюється окремо.
+UART 115200 8N1: start, stop, status, export, selftest, imuaddr 0x68/0x69. Історія 64 епізодів і 8 сесій тільки в RAM. FR-12 із постійним носієм належить до ЛР3. Модель не обчислює кут або лінійне прискорення.

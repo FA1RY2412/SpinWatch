@@ -1,26 +1,12 @@
 {
-  "captured_on": "2026-10-15",
-  "firmware_hex_sha256": "925e6b67eab6d18eca2dad7146b859ec643d4f651169339b82ed6cf76f47993a",
-  "own_source_sha256": {
-    "firmware/App/app.h": "e64860f2bbcdde989d40a80e2160878a662be5966200f84d0a06d61b8883038b",
-    "firmware/App/events.c": "03f98ff3eb40c8c6000a11e43c02795dcb06a1bb3b6685552cd83151d4b26f00",
-    "firmware/App/commands.c": "43bc6726bd40415d4dcee3a03bedea96cef5c52a490b72a3141945b9b9dde283",
-    "firmware/App/app.c": "96ca9760899e3ab902ef12ee12f9511ca766615e709f246b34b86a1fb87f0cc7",
-    "firmware/Devices/mpu6050.h": "8b18f78e0b995050f63512d5ece23f17c5b8f98f000e3c65d6df125e474982fa",
-    "firmware/Devices/mpu6050.c": "45a34bb790cdc186dd68a2303a19904b97b26603490832404d56b55839093a90",
-    "firmware/Platform/runtime.c": "a57a032df61bf45f20a5ac46f298ad95f9c259af8e0473f8220bf8523e155eef",
-    "firmware/Platform/profile.h": "3be645ffa18762f8af4880647465a3623d58d6d8afaef334cd12a422e7231550",
-    "firmware/Platform/board.c": "df422e0454dc45d90e482f032c7b38f012735ade5d6077c13b294aa8a9d89224",
-    "firmware/Platform/runtime.h": "d1a84aa6d3513bbb3bc4c6c74b126fede67e765c97c95887ca7b9ba65c873647",
-    "firmware/Platform/board.h": "cc7d7257d6789a6e29743f17ddb1f238309ded644515e70ceb920fc841c3d03f",
-    "firmware/Core/Src/system_stm32c0xx.c": "494f06811540fce3fa6f6cb7b9226cad70ba510c7f49ac114872ee9a9a5065ef",
-    "firmware/Core/Src/stm32c0xx_it.c": "98e9eb2071e3876f88ab6118712157b388db0f394a3ff09b66482bc0dedfb6e4",
-    "firmware/Core/Src/syscalls.c": "ab00c3df1417d6249b5c9c13c4e7b926f1fec9cd10961861d3f3c8d34983b913",
-    "firmware/Core/Src/main.c": "f1efbcf1aecdbf9776177d31feafc90684bdfae778ebc3ca8ae50405dd74b7cc",
-    "firmware/Core/Src/stm32c0xx_hal_msp.c": "de53fb412596c3893f187ee37c5b352b7943fa6bc69267ad9a87343d52dba586",
-    "firmware/Core/Src/sysmem.c": "67f3125e749700183d510a14cb979e5acee05ebe29d1972eceaa55aa4ac25366",
-    "firmware/Core/Inc/main.h": "c0eea391917a104bac9851c058843d11606a05c44ec62471f97c2d95ee03425c",
-    "firmware/Core/Inc/stm32c0xx_hal_conf.h": "fdd9e651f42d0948ab349f50e9945a711b2215c48978c617e27554292df8d6f5",
-    "firmware/Core/Inc/stm32c0xx_it.h": "d426a290394c8de983ed8742fdca8d7162b07ded3b5172b2806a367154ebad38"
-  }
+  "captured_at": "2026-10-27T13:36:51.733484+02:00",
+  "source_id": "3fdb2a50ad0a8382cff168dc2e420d14cf6f59795ffff89f2fdd8465f6f63b8f",
+  "files": {
+    "firmware/build/firmware.elf": "d9a30ce81a06601812490774ed2f16192c161701a3a8cb1cbfe0e08c18c8f2a8",
+    "firmware/build/firmware.hex": "e7138c7eddb1a76737185004c03d0e0338671a5979a586da8446e13156851340",
+    "diagram.json": "fe08b41eeb3fb9b49a5d90ee1bc2c71e0828e5c8e103b2509e2ee2bab1a2443a",
+    "wokwi.toml": "e5fcda0d98323cd30995375635185f3d0bfe1254d6a2484ee7e96fb14fe3d68d",
+    "wokwi.vcd": "3e52624e0983d742fabe8ea025141bf2aef4c2a2ec1b5adcaa83556c1b52e6c1"
+  },
+  "note": "Real Wokwi run; UI input changes while paused are followed by resumed model intervals. Not a continuous wall-clock benchmark."
 }

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "name": "spinwatch_component_dependencies",
+  "model": "directed",
+  "title": "Робочі компоненти SpinWatch",
+  "states": [
+    {
+      "id": "runtime",
+      "label": "Platform/runtime.c\nЦикл, команди, експорт",
+      "layer": 0
+    },
+    {
+      "id": "watch",
+      "label": "App/watch.c\nНуль, сесії, епізоди\nІсторія RAM: 64 / 8",
+      "layer": 1
+    },
+    {
+      "id": "gyro",
+      "label": "Devices/gyro_z.c\nЗнакова швидкість Z",
+      "layer": 1
+    },
+    {
+      "id": "board",
+      "label": "Platform/board.c\nGPIO, ADC, I²C, UART",
+      "layer": 2
+    },
+    {
+      "id": "hal",
+      "label": "HAL / CMSIS\nЧас і периферія",
+      "layer": 3
+    }
+  ],
+  "transitions": [
+    {
+      "id": "runtime_watch",
+      "source": "runtime",
+      "target": "watch",
+      "label": "зразки, час, команди"
+    },
+    {
+      "id": "runtime_gyro",
+      "source": "runtime",
+      "target": "gyro",
+      "label": "читання Z"
+    },
+    {
+      "id": "runtime_board",
+      "source": "runtime",
+      "target": "board",
+      "label": "входи та вивід"
+    },
+    {
+      "id": "runtime_hal",
+      "source": "runtime",
+      "target": "hal",
+      "label": "час MCU"
+    },
+    {
+      "id": "gyro_board",
+      "source": "gyro",
+      "target": "board",
+      "label": "I²C через SensorBus",
+      "style": "dashed"
+    },
+    {
+      "id": "board_hal",
+      "source": "board",
+      "target": "hal",
+      "label": "доступ до периферії"
+    }
+  ]
+}

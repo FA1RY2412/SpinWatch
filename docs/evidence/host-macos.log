@@ -1,0 +1,11 @@
+python3 tools/check_project.py
+App/Devices dependency boundaries passed
+/Library/Developer/CommandLineTools/usr/bin/make -C tests test
+watch: strict boundaries, zero, sign, gaps, stale, wrap, rings, snapshot, debounce passed; Watch=1640 History=1528
+gyro: signed conversion, register order, all bus failures and bad ID passed
+runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed
+/Library/Developer/CommandLineTools/usr/bin/make -C tests sanitize
+/Library/Developer/CommandLineTools/usr/bin/make test BUILD=build/Darwin-arm64/sanitize CFLAGS='-std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer'
+watch: strict boundaries, zero, sign, gaps, stale, wrap, rings, snapshot, debounce passed; Watch=1640 History=1528
+gyro: signed conversion, register order, all bus failures and bad ID passed
+runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed

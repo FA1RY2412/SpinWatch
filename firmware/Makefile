@@ -36,12 +36,10 @@ BUILD_DIR = build
 ######################################
 # C sources
 C_SOURCES =  \
-Devices/mpu6050.c \
+Devices/gyro_z.c \
 Platform/board.c \
 Platform/runtime.c \
-App/app.c \
-App/events.c \
-App/commands.c \
+App/watch.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.c \
 Core/Src/main.c \
@@ -114,7 +112,8 @@ AS_DEFS =
 # C defines
 C_DEFS =  \
 -DUSE_HAL_DRIVER \
--DSTM32C031xx
+-DSTM32C031xx \
+-DBUILD_REV=\"$(shell python3 ../tools/source_id.py)\"
 
 
 # AS includes

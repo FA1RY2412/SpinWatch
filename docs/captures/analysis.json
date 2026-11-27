@@ -1,0 +1,205 @@
+{
+  "source": "spinwatch-final.vcd.gz",
+  "sha256": "85e4719922c2b47d2f31e5e5bfa5ac6c77557fe0d1e62987b76030b333100e30",
+  "end_ns": 32186517050,
+  "transitions": {
+    "SCL": 286847,
+    "SDA": 116773,
+    "UART_TX": 41196,
+    "BUTTON": 97,
+    "ADC_MARK": 1299,
+    "LED": 7,
+    "UART_RX": 623
+  },
+  "scl_period_median_ns": 10000.0,
+  "adc_period_median_ns": 50000475.0,
+  "adc_marker_width_median_ns": 66225,
+  "uart_lines": 69,
+  "uart_matches_rfc2217_normalized_newlines": true,
+  "manual_first_address": [
+    {
+      "scl_rising_ns": 4636100,
+      "sda": 1
+    },
+    {
+      "scl_rising_ns": 4646100,
+      "sda": 1
+    },
+    {
+      "scl_rising_ns": 4656100,
+      "sda": 0
+    },
+    {
+      "scl_rising_ns": 4666100,
+      "sda": 1
+    },
+    {
+      "scl_rising_ns": 4676100,
+      "sda": 0
+    },
+    {
+      "scl_rising_ns": 4686100,
+      "sda": 0
+    },
+    {
+      "scl_rising_ns": 4696100,
+      "sda": 0
+    },
+    {
+      "scl_rising_ns": 4706100,
+      "sda": 0
+    },
+    {
+      "scl_rising_ns": 4716100,
+      "sda": 0
+    }
+  ],
+  "manual_interpretation": "11010000 = address 0x68 write; ninth sampled zero = receiver ACK",
+  "whoami": [
+    {
+      "start_ns": 4626100,
+      "bytes": [
+        208,
+        117
+      ],
+      "acks": [
+        true,
+        true
+      ],
+      "byte_end_ns": [
+        4716100,
+        4855600
+      ],
+      "end_ns": 4870600,
+      "end": "STOP"
+    },
+    {
+      "start_ns": 5055625,
+      "bytes": [
+        209,
+        104
+      ],
+      "acks": [
+        true,
+        false
+      ],
+      "byte_end_ns": [
+        5145625,
+        5235625
+      ],
+      "end_ns": 5250625,
+      "end": "STOP"
+    },
+    {
+      "start_ns": 5426900,
+      "bytes": [
+        208,
+        107,
+        1
+      ],
+      "acks": [
+        true,
+        true,
+        true
+      ],
+      "byte_end_ns": [
+        5516900,
+        5655900,
+        5800725
+      ],
+      "end_ns": 5815725,
+      "end": "STOP"
+    },
+    {
+      "start_ns": 6019500,
+      "bytes": [
+        208,
+        25,
+        9
+      ],
+      "acks": [
+        true,
+        true,
+        true
+      ],
+      "byte_end_ns": [
+        6109500,
+        6248500,
+        6392750
+      ],
+      "end_ns": 6407750,
+      "end": "STOP"
+    },
+    {
+      "start_ns": 6611525,
+      "bytes": [
+        208,
+        26,
+        3
+      ],
+      "acks": [
+        true,
+        true,
+        true
+      ],
+      "byte_end_ns": [
+        6701525,
+        6841025,
+        6985275
+      ],
+      "end_ns": 7000275,
+      "end": "STOP"
+    },
+    {
+      "start_ns": 7204050,
+      "bytes": [
+        208,
+        27,
+        0
+      ],
+      "acks": [
+        true,
+        true,
+        true
+      ],
+      "byte_end_ns": [
+        7294050,
+        7433050,
+        7577300
+      ],
+      "end_ns": 7592300,
+      "end": "STOP"
+    }
+  ],
+  "address_nack": [
+    {
+      "start_ns": 27755943675,
+      "bytes": [
+        210
+      ],
+      "acks": [
+        false
+      ],
+      "byte_end_ns": [
+        27756033675
+      ],
+      "end_ns": 27756048675,
+      "end": "STOP"
+    }
+  ],
+  "led_pulses": [
+    {
+      "start_ns": 2864775,
+      "width_ns": 4995375
+    },
+    {
+      "start_ns": 13564990150,
+      "width_ns": 3409763625
+    },
+    {
+      "start_ns": 25894753025,
+      "width_ns": 1877706325
+    }
+  ],
+  "note": "First LED pulse precedes runtime_init board_led(false); later pulses are episode indications. UART/LED physical transitions include scheduling and transmission delay. Model time only; UI inputs changed while paused."
+}

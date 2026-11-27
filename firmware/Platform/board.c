@@ -140,9 +140,9 @@ bool board_rx_overflow(void) {
     if (!mask) __enable_irq();
     return value;
 }
-bool board_motion(void) { return HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_SET; }
+bool board_button(void) { return HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_SET; }
 void board_led(bool on) { HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, on ? GPIO_PIN_SET : GPIO_PIN_RESET); }
-bool board_read_light(uint16_t *value) {
+bool board_read_limit(uint16_t *value) {
     if (!adc_ready) adc_ready = initialize_adc();
     if (!adc_ready) return false;
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
@@ -186,3 +186,5 @@ static bool initialize_adc(void) {
     if (adc_ready) adc_ready = HAL_ADCEx_Calibration_Start(&adc) == HAL_OK;
     return adc_ready;
 }
+
+unsigned board_tx_free(void) { return (unsigned)((tx_tail - tx_head - 1u) & 2047u); }

@@ -1,0 +1,37 @@
+{
+  "layout": {
+    "direction": "DOWN",
+    "fontSize": 20,
+    "nodeWidth": 250,
+    "nodeHeight": 88,
+    "horizontalSpacing": 48,
+    "verticalSpacing": 48,
+    "exportScale": 2,
+    "background": "white"
+  },
+  "validation": {
+    "valid": true,
+    "score": 82,
+    "errors": [],
+    "warnings": [
+      {
+        "code": "COMPACTNESS",
+        "message": "Diagram area is 2.8 times the single-column reference. Review large branches or reduce scope."
+      }
+    ],
+    "metrics": {
+      "overlaps": 0,
+      "edgeNodeIntersections": 0,
+      "crossings": 0,
+      "edgeOverlaps": 0,
+      "bends": 10,
+      "alignmentErrors": 0,
+      "spacingErrors": 0,
+      "symmetryError": 0,
+      "whitespaceRatio": 0.8650883645353764,
+      "areaExpansion": 2.7558984976887517
+    }
+  },
+  "warning_review": "Попередження COMPACTNESS прийняте після візуальної перевірки. Перетинів, накладань і помилок геометрії немає.",
+  "semantics": "Напрямлений граф робочих компонентів. Не UML, не автомат станів. Пунктир означає виклик через callbacks SensorBus. Core/main запускає runtime й ініціалізує HAL; запуск описано в тексті."
+}

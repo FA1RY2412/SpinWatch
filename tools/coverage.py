@@ -17,8 +17,8 @@ compiler = os.environ.get('CC', 'cc')
 gcov = os.environ.get('GCOV', 'gcov')
 flags = ['-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror']
 includes = [f'-I{root / part}' for part in ['firmware/Devices', 'firmware/App', 'firmware/Platform', 'tests/fakes']]
-portable = ['firmware/Devices/mpu6050.c', 'firmware/App/app.c', 'firmware/App/events.c', 'firmware/App/commands.c']
-suites = ['test_mpu', 'test_calibration', 'test_events', 'test_acceptance', 'test_runtime']
+portable = ['firmware/Devices/gyro_z.c', 'firmware/App/watch.c']
+suites = ['test_gyro', 'test_watch', 'test_runtime', 'test_capture']
 objects = []
 instrumented = []
 for relative in portable + ['firmware/Platform/runtime.c']:

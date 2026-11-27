@@ -1,0 +1,4 @@
+Wokwi CLI v0.29.1 (0aa185144b92)
+
+Found 1 warning(s)
+⚠ [invalid-attribute] Unknown attribute "channelNames" for part "logic" (type: wokwi-logic-analyzer) (logic)

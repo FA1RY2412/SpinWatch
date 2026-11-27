@@ -1,0 +1,7 @@
+{
+  "source": "spinwatch-final.vcd",
+  "source_sha256": "3e52624e0983d742fabe8ea025141bf2aef4c2a2ec1b5adcaa83556c1b52e6c1",
+  "start_ns": 21540000000,
+  "end_ns": 21730000000,
+  "output_sha256": "367287d02d050761d8912540973387ecc1c90dde6dbb3f2e0e46503ee4549b16"
+}

@@ -1,0 +1,19 @@
+python3 tools/check_project.py
+App/Devices dependency boundaries passed
+make -C tests test
+make[1]: Entering directory '/workspace/tests'
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O0 -g -Wall -Wextra -Werror -DRUNTIME_TEST_PRINTF test_runtime.c ../firmware/App/watch.c ../firmware/Devices/gyro_z.c ../firmware/Platform/runtime.c -o "build/Linux-aarch64/test_runtime"
+watch: strict boundaries, zero, sign, gaps, stale, wrap, rings, snapshot, debounce passed; Watch=1640 History=1528
+gyro: signed conversion, register order, all bus failures and bad ID passed
+runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed
+make[1]: Leaving directory '/workspace/tests'
+make -C tests sanitize
+make[1]: Entering directory '/workspace/tests'
+make test BUILD=build/Linux-aarch64/sanitize CFLAGS='-std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer'
+make[2]: Entering directory '/workspace/tests'
+cc -I../firmware/App -I../firmware/Devices -I../firmware/Platform -Ifakes -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -DRUNTIME_TEST_PRINTF test_runtime.c ../firmware/App/watch.c ../firmware/Devices/gyro_z.c ../firmware/Platform/runtime.c -o "build/Linux-aarch64/sanitize/test_runtime"
+watch: strict boundaries, zero, sign, gaps, stale, wrap, rings, snapshot, debounce passed; Watch=1640 History=1528
+gyro: signed conversion, register order, all bus failures and bad ID passed
+runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed
+make[2]: Leaving directory '/workspace/tests'
+make[1]: Leaving directory '/workspace/tests'

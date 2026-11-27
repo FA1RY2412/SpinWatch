@@ -1,0 +1,36 @@
+gyro: signed conversion, register order, all bus failures and bad ID passed
+watch: strict boundaries, zero, sign, gaps, stale, wrap, rings, snapshot, debounce passed; Watch=1640 History=1528
+runtime: command parsing, start/stop, GPIO debounce, frozen ADC, signed history export, NACK recovery, RX/TX errors passed
+{
+  "scope": "Portable App and Devices only; Board/HAL are excluded",
+  "files": [
+    {
+      "source": "firmware/Devices/gyro_z.c",
+      "lines": 19,
+      "executed": 19,
+      "branches": 12,
+      "taken": 12,
+      "uncovered_lines": []
+    },
+    {
+      "source": "firmware/App/watch.c",
+      "lines": 99,
+      "executed": 99,
+      "branches": 72,
+      "taken": 71,
+      "uncovered_lines": []
+    }
+  ],
+  "totals": {
+    "lines": 118,
+    "executed": 118,
+    "branches": 84,
+    "taken": 83,
+    "line_percent": 100.0,
+    "branch_taken_percent": 98.81
+  },
+  "gate": {
+    "line_percent": 85,
+    "branch_taken_percent": 70
+  }
+}
