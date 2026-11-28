@@ -1,0 +1,3 @@
+# Keep recorded wire line endings and decoded space characters unchanged.
+docs/captures/spinwatch-uart.txt -text -whitespace
+docs/captures/*.sigrok.txt -whitespace

@@ -1,0 +1,12 @@
+{
+  "captured_at": "2026-10-27T13:36:51.733484+02:00",
+  "source_id": "3fdb2a50ad0a8382cff168dc2e420d14cf6f59795ffff89f2fdd8465f6f63b8f",
+  "files": {
+    "firmware/build/firmware.elf": "d9a30ce81a06601812490774ed2f16192c161701a3a8cb1cbfe0e08c18c8f2a8",
+    "firmware/build/firmware.hex": "e7138c7eddb1a76737185004c03d0e0338671a5979a586da8446e13156851340",
+    "diagram.json": "fe08b41eeb3fb9b49a5d90ee1bc2c71e0828e5c8e103b2509e2ee2bab1a2443a",
+    "wokwi.toml": "e5fcda0d98323cd30995375635185f3d0bfe1254d6a2484ee7e96fb14fe3d68d",
+    "wokwi.vcd": "3e52624e0983d742fabe8ea025141bf2aef4c2a2ec1b5adcaa83556c1b52e6c1"
+  },
+  "note": "Real Wokwi run; UI input changes while paused are followed by resumed model intervals. Not a continuous wall-clock benchmark."
+}
