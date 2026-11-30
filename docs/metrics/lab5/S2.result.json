@@ -1,0 +1,1216 @@
+{
+  "pid": 43643,
+  "started": "2026-11-30T13:23:26.190052+02:00",
+  "connected": true,
+  "commands": [
+    {
+      "command": "stats",
+      "reason": "initial heap/stack/period sample",
+      "at_mcu_ms": 20038,
+      "host_monotonic": 22.413667583
+    },
+    {
+      "command": "stats",
+      "reason": "first three model minutes",
+      "at_mcu_ms": 180055,
+      "host_monotonic": 182.428940208
+    },
+    {
+      "command": "status",
+      "reason": "MCU schedule",
+      "at_mcu_ms": 1200218,
+      "host_monotonic": 1202.57638775
+    },
+    {
+      "command": "status",
+      "reason": "MCU schedule",
+      "at_mcu_ms": 2400450,
+      "host_monotonic": 2402.793783041
+    },
+    {
+      "command": "stats",
+      "reason": "final counters after measured interval",
+      "at_mcu_ms": 3615672,
+      "host_monotonic": 3619.460089666
+    },
+    {
+      "command": "store",
+      "reason": "final journal state",
+      "at_mcu_ms": 3615672,
+      "host_monotonic": 3619.460612166
+    },
+    {
+      "command": "export",
+      "reason": "verify complete transport after the measured interval",
+      "at_mcu_ms": 3615672,
+      "host_monotonic": 3619.618324708
+    }
+  ],
+  "boot_count": 1,
+  "faults": [],
+  "status_count": 3617,
+  "max_status_gap_ms": 1012,
+  "start_ms": 15000,
+  "last_ms": 3615672,
+  "observing_start_ms": 14788,
+  "non_observing": [
+    {
+      "ms": 1011,
+      "state": "idle"
+    },
+    {
+      "ms": 2013,
+      "state": "idle"
+    },
+    {
+      "ms": 3016,
+      "state": "idle"
+    },
+    {
+      "ms": 4017,
+      "state": "idle"
+    },
+    {
+      "ms": 5017,
+      "state": "idle"
+    },
+    {
+      "ms": 6017,
+      "state": "idle"
+    },
+    {
+      "ms": 7018,
+      "state": "idle"
+    },
+    {
+      "ms": 8023,
+      "state": "idle"
+    },
+    {
+      "ms": 9027,
+      "state": "idle"
+    },
+    {
+      "ms": 10028,
+      "state": "idle"
+    },
+    {
+      "ms": 11033,
+      "state": "idle"
+    },
+    {
+      "ms": 12036,
+      "state": "idle"
+    },
+    {
+      "ms": 13036,
+      "state": "idle"
+    },
+    {
+      "ms": 14036,
+      "state": "zeroing"
+    }
+  ],
+  "stats_completed": 3,
+  "store_rows": 5,
+  "os_cost_rows": 0,
+  "done": true,
+  "last_state": "observing",
+  "banner": "SpinWatch build=SpinWatch-QP816-E7-HISTORY-CURSOR ready ms=13730 timer=HAL_ms_quantized raw_sd=1",
+  "last_store": "STORE t_us=3615775000 phase=2 next=165 recovered=128 durable=61 pending=0 corrupt=0 rejected=0 errors=0 overwritten=36",
+  "interval_ms": 3600672,
+  "validated_end_ms": 3615672,
+  "validated_interval_ms": 3600672,
+  "final_export_baseline_count": 0,
+  "complete_exports": 1,
+  "final_metrics_complete": true,
+  "ended": "2026-11-30T14:23:46.677108+02:00",
+  "elapsed_host_seconds": 3619.796529083,
+  "uart_sha256": "dd76480639c6094d13f458cc037667f1aa20e8519211f9eae22e90c5752546cb",
+  "continuous_interval_valid": true,
+  "functional_errors_present": false,
+  "nominal_observation_valid": true,
+  "final_validation": {
+    "case": "S2-e7",
+    "elf_sha256": "fc32c7c9a4afa993033841c49875aad660d29b650b875a24f9042ee98fe770fc",
+    "hex_sha256": "84914b2e03aa809a7b8f61e93958d009d3476432ccc2abcd1289b110b79d10d1",
+    "common_start_end_mcu_ms": [
+      15000,
+      3615000
+    ],
+    "observing_start_mcu_ms": 14788,
+    "validated_mcu_ms": 3600672,
+    "max_status_gap_mcu_ms": 1012,
+    "boot_ready": [
+      "SpinWatch build=SpinWatch-QP816-E7-HISTORY-CURSOR ready ms=13730 timer=HAL_ms_quantized raw_sd=1"
+    ],
+    "first_imu_mcu_ms": [
+      28
+    ],
+    "first_last_wire_status_mcu_ms": [
+      15037,
+      3615672
+    ],
+    "common_wire_status_count": 3602,
+    "common_wire_max_status_gap_ms": 1012,
+    "vcd_end_ns": 3616902321300,
+    "observing_faults": [],
+    "imu_elapsed_nominal_ms": {
+      "n": 355864,
+      "min": 7.697025,
+      "avg": 10.11619606682609,
+      "max": 48.006275,
+      "p99": 15.73955
+    },
+    "imu_intervals_over20ms": 1627,
+    "sd_crc_valid_total": 128,
+    "sd_invalid_slots": [],
+    "sd_records_in_measured_window": [
+      {
+        "slot": 103,
+        "seq": 104,
+        "session": 6,
+        "start_ms": 15018,
+        "duration_ms": 140,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 104,
+        "seq": 105,
+        "session": 6,
+        "start_ms": 75029,
+        "duration_ms": 130,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 105,
+        "seq": 106,
+        "session": 6,
+        "start_ms": 135020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 106,
+        "seq": 107,
+        "session": 6,
+        "start_ms": 195018,
+        "duration_ms": 140,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 107,
+        "seq": 108,
+        "session": 6,
+        "start_ms": 255018,
+        "duration_ms": 140,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 108,
+        "seq": 109,
+        "session": 6,
+        "start_ms": 315018,
+        "duration_ms": 152,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 109,
+        "seq": 110,
+        "session": 6,
+        "start_ms": 375020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 110,
+        "seq": 111,
+        "session": 6,
+        "start_ms": 435019,
+        "duration_ms": 140,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 111,
+        "seq": 112,
+        "session": 6,
+        "start_ms": 495018,
+        "duration_ms": 150,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 112,
+        "seq": 113,
+        "session": 6,
+        "start_ms": 555028,
+        "duration_ms": 141,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 113,
+        "seq": 114,
+        "session": 6,
+        "start_ms": 615020,
+        "duration_ms": 150,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 114,
+        "seq": 115,
+        "session": 6,
+        "start_ms": 675019,
+        "duration_ms": 150,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 115,
+        "seq": 116,
+        "session": 6,
+        "start_ms": 735019,
+        "duration_ms": 150,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 116,
+        "seq": 117,
+        "session": 6,
+        "start_ms": 795029,
+        "duration_ms": 141,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 117,
+        "seq": 118,
+        "session": 6,
+        "start_ms": 855018,
+        "duration_ms": 149,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 118,
+        "seq": 119,
+        "session": 6,
+        "start_ms": 915020,
+        "duration_ms": 138,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 119,
+        "seq": 120,
+        "session": 6,
+        "start_ms": 975020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 120,
+        "seq": 121,
+        "session": 6,
+        "start_ms": 1035028,
+        "duration_ms": 131,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 121,
+        "seq": 122,
+        "session": 6,
+        "start_ms": 1095020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 122,
+        "seq": 123,
+        "session": 6,
+        "start_ms": 1155020,
+        "duration_ms": 139,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 123,
+        "seq": 124,
+        "session": 6,
+        "start_ms": 1215019,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 124,
+        "seq": 125,
+        "session": 6,
+        "start_ms": 1275018,
+        "duration_ms": 152,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 125,
+        "seq": 126,
+        "session": 6,
+        "start_ms": 1335020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 126,
+        "seq": 127,
+        "session": 6,
+        "start_ms": 1395020,
+        "duration_ms": 139,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 127,
+        "seq": 128,
+        "session": 6,
+        "start_ms": 1455019,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 0,
+        "seq": 129,
+        "session": 6,
+        "start_ms": 1515019,
+        "duration_ms": 140,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 1,
+        "seq": 130,
+        "session": 6,
+        "start_ms": 1575020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 2,
+        "seq": 131,
+        "session": 6,
+        "start_ms": 1635019,
+        "duration_ms": 139,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 3,
+        "seq": 132,
+        "session": 6,
+        "start_ms": 1695018,
+        "duration_ms": 141,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 4,
+        "seq": 133,
+        "session": 6,
+        "start_ms": 1755029,
+        "duration_ms": 130,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 5,
+        "seq": 134,
+        "session": 6,
+        "start_ms": 1815020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 6,
+        "seq": 135,
+        "session": 6,
+        "start_ms": 1875018,
+        "duration_ms": 140,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 7,
+        "seq": 136,
+        "session": 6,
+        "start_ms": 1935020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 8,
+        "seq": 137,
+        "session": 6,
+        "start_ms": 1995029,
+        "duration_ms": 130,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 9,
+        "seq": 138,
+        "session": 6,
+        "start_ms": 2055019,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 10,
+        "seq": 139,
+        "session": 6,
+        "start_ms": 2115018,
+        "duration_ms": 141,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 11,
+        "seq": 140,
+        "session": 6,
+        "start_ms": 2175020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 12,
+        "seq": 141,
+        "session": 6,
+        "start_ms": 2235029,
+        "duration_ms": 130,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 13,
+        "seq": 142,
+        "session": 6,
+        "start_ms": 2295018,
+        "duration_ms": 141,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 14,
+        "seq": 143,
+        "session": 6,
+        "start_ms": 2355019,
+        "duration_ms": 139,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 15,
+        "seq": 144,
+        "session": 6,
+        "start_ms": 2415020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 16,
+        "seq": 145,
+        "session": 6,
+        "start_ms": 2475028,
+        "duration_ms": 131,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 17,
+        "seq": 146,
+        "session": 6,
+        "start_ms": 2535020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 18,
+        "seq": 147,
+        "session": 6,
+        "start_ms": 2595018,
+        "duration_ms": 141,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 19,
+        "seq": 148,
+        "session": 6,
+        "start_ms": 2655020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 20,
+        "seq": 149,
+        "session": 6,
+        "start_ms": 2715018,
+        "duration_ms": 141,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 21,
+        "seq": 150,
+        "session": 6,
+        "start_ms": 2775019,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 22,
+        "seq": 151,
+        "session": 6,
+        "start_ms": 2835020,
+        "duration_ms": 139,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 23,
+        "seq": 152,
+        "session": 6,
+        "start_ms": 2895019,
+        "duration_ms": 140,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 24,
+        "seq": 153,
+        "session": 6,
+        "start_ms": 2955029,
+        "duration_ms": 130,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 25,
+        "seq": 154,
+        "session": 6,
+        "start_ms": 3015018,
+        "duration_ms": 141,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 26,
+        "seq": 155,
+        "session": 6,
+        "start_ms": 3075020,
+        "duration_ms": 139,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 27,
+        "seq": 156,
+        "session": 6,
+        "start_ms": 3135018,
+        "duration_ms": 141,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 28,
+        "seq": 157,
+        "session": 6,
+        "start_ms": 3195028,
+        "duration_ms": 131,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 29,
+        "seq": 158,
+        "session": 6,
+        "start_ms": 3255020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 30,
+        "seq": 159,
+        "session": 6,
+        "start_ms": 3315018,
+        "duration_ms": 141,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 31,
+        "seq": 160,
+        "session": 6,
+        "start_ms": 3375020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 32,
+        "seq": 161,
+        "session": 6,
+        "start_ms": 3435018,
+        "duration_ms": 141,
+        "peak_mdps": -150000,
+        "reason": 0
+      },
+      {
+        "slot": 33,
+        "seq": 162,
+        "session": 6,
+        "start_ms": 3495020,
+        "duration_ms": 139,
+        "peak_mdps": 100000,
+        "reason": 0
+      },
+      {
+        "slot": 34,
+        "seq": 163,
+        "session": 6,
+        "start_ms": 3555018,
+        "duration_ms": 141,
+        "peak_mdps": -150000,
+        "reason": 0
+      }
+    ],
+    "offsets_from_stimulus_ms": [
+      18,
+      29,
+      20,
+      18,
+      18,
+      18,
+      20,
+      19,
+      18,
+      28,
+      20,
+      19,
+      19,
+      29,
+      18,
+      20,
+      20,
+      28,
+      20,
+      20,
+      19,
+      18,
+      20,
+      20,
+      19,
+      19,
+      20,
+      19,
+      18,
+      29,
+      20,
+      18,
+      20,
+      29,
+      19,
+      18,
+      20,
+      29,
+      18,
+      19,
+      20,
+      28,
+      20,
+      18,
+      20,
+      18,
+      19,
+      20,
+      19,
+      29,
+      18,
+      20,
+      18,
+      28,
+      20,
+      18,
+      20,
+      18,
+      20,
+      18
+    ],
+    "export_counts_rfc_and_wire": [
+      1,
+      1
+    ],
+    "exported_records_in_window": [
+      [
+        6,
+        15018,
+        140,
+        100000,
+        0
+      ],
+      [
+        6,
+        75029,
+        130,
+        -150000,
+        0
+      ],
+      [
+        6,
+        135020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        195018,
+        140,
+        -150000,
+        0
+      ],
+      [
+        6,
+        255018,
+        140,
+        100000,
+        0
+      ],
+      [
+        6,
+        315018,
+        152,
+        -150000,
+        0
+      ],
+      [
+        6,
+        375020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        435019,
+        140,
+        -150000,
+        0
+      ],
+      [
+        6,
+        495018,
+        150,
+        100000,
+        0
+      ],
+      [
+        6,
+        555028,
+        141,
+        -150000,
+        0
+      ],
+      [
+        6,
+        615020,
+        150,
+        100000,
+        0
+      ],
+      [
+        6,
+        675019,
+        150,
+        -150000,
+        0
+      ],
+      [
+        6,
+        735019,
+        150,
+        100000,
+        0
+      ],
+      [
+        6,
+        795029,
+        141,
+        -150000,
+        0
+      ],
+      [
+        6,
+        855018,
+        149,
+        100000,
+        0
+      ],
+      [
+        6,
+        915020,
+        138,
+        -150000,
+        0
+      ],
+      [
+        6,
+        975020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        1035028,
+        131,
+        -150000,
+        0
+      ],
+      [
+        6,
+        1095020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        1155020,
+        139,
+        -150000,
+        0
+      ],
+      [
+        6,
+        1215019,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        1275018,
+        152,
+        -150000,
+        0
+      ],
+      [
+        6,
+        1335020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        1395020,
+        139,
+        -150000,
+        0
+      ],
+      [
+        6,
+        1455019,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        1515019,
+        140,
+        -150000,
+        0
+      ],
+      [
+        6,
+        1575020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        1635019,
+        139,
+        -150000,
+        0
+      ],
+      [
+        6,
+        1695018,
+        141,
+        100000,
+        0
+      ],
+      [
+        6,
+        1755029,
+        130,
+        -150000,
+        0
+      ],
+      [
+        6,
+        1815020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        1875018,
+        140,
+        -150000,
+        0
+      ],
+      [
+        6,
+        1935020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        1995029,
+        130,
+        -150000,
+        0
+      ],
+      [
+        6,
+        2055019,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        2115018,
+        141,
+        -150000,
+        0
+      ],
+      [
+        6,
+        2175020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        2235029,
+        130,
+        -150000,
+        0
+      ],
+      [
+        6,
+        2295018,
+        141,
+        100000,
+        0
+      ],
+      [
+        6,
+        2355019,
+        139,
+        -150000,
+        0
+      ],
+      [
+        6,
+        2415020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        2475028,
+        131,
+        -150000,
+        0
+      ],
+      [
+        6,
+        2535020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        2595018,
+        141,
+        -150000,
+        0
+      ],
+      [
+        6,
+        2655020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        2715018,
+        141,
+        -150000,
+        0
+      ],
+      [
+        6,
+        2775019,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        2835020,
+        139,
+        -150000,
+        0
+      ],
+      [
+        6,
+        2895019,
+        140,
+        100000,
+        0
+      ],
+      [
+        6,
+        2955029,
+        130,
+        -150000,
+        0
+      ],
+      [
+        6,
+        3015018,
+        141,
+        100000,
+        0
+      ],
+      [
+        6,
+        3075020,
+        139,
+        -150000,
+        0
+      ],
+      [
+        6,
+        3135018,
+        141,
+        100000,
+        0
+      ],
+      [
+        6,
+        3195028,
+        131,
+        -150000,
+        0
+      ],
+      [
+        6,
+        3255020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        3315018,
+        141,
+        -150000,
+        0
+      ],
+      [
+        6,
+        3375020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        3435018,
+        141,
+        -150000,
+        0
+      ],
+      [
+        6,
+        3495020,
+        139,
+        100000,
+        0
+      ],
+      [
+        6,
+        3555018,
+        141,
+        -150000,
+        0
+      ]
+    ],
+    "started": "2026-11-30T13:23:26.190052+02:00",
+    "ended": "2026-11-30T14:23:46.677108+02:00",
+    "ready": {
+      "start_stop_and_writeback": true,
+      "input_sha": true,
+      "artifact_sha": true,
+      "boot_and_first_imu_both_uart_channels": true,
+      "observing_before_common_window": true,
+      "common_window_mcu_continuity": true,
+      "observing_continues_through_window": true,
+      "vcd_coverage_and_imu": true,
+      "counters_and_final_export": true,
+      "sd_crc_matches_stimuli": true,
+      "uart_export_matches_sd": true
+    },
+    "rehearsal_or_hour_valid": true,
+    "scope": "S2 measurement validation. IMU gaps over 20 ms are recorded separately as the FR-02 result."
+  }
+}
