@@ -1,0 +1,1 @@
+{"name":"SpinWatch deterministic lab fixture","author":"SpinWatch","pins":["VCC","GND","SDA","SCL","BUTTON","LIMIT","CLAMP","CS_IN","CS_OUT","UART_RX","UART_TX","HOST_RX","HOST_UNUSED"],"controls":[{"id":"profile","label":"Profile","type":"range","min":0,"max":3,"step":1},{"id":"rtos","label":"RTOS diagnostics","type":"range","min":0,"max":1,"step":1}]}

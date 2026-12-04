@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "author": "SpinWatch",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 71,
+      "left": 405,
+      "attrs": {}
+    },
+    {
+      "type": "chip-spin-fixture",
+      "id": "imu",
+      "top": -115,
+      "left": 155,
+      "attrs": {
+        "profile": "0",
+        "rtos": "0"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -98,
+      "left": 310,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -59,
+      "left": 310,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "button",
+      "top": 345,
+      "left": 225,
+      "attrs": {
+        "color": "blue",
+        "bounce": "1"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "limit",
+      "top": 180,
+      "left": 175,
+      "attrs": {
+        "value": "0"
+      }
+    },
+    {
+      "type": "wokwi-microsd-card",
+      "id": "episodes_sd",
+      "top": 345,
+      "left": 745,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "capture",
+      "top": 115,
+      "left": 770,
+      "attrs": {
+        "channelNames": "BUTTON,ACK,IMU,EXPORT,RX,TX,TASK0,TASK1",
+        "bufferSize": "16000000",
+        "triggerMode": "off"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "$serialMonitor:RX",
+      "nucleo:PA2",
+      "",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "imu:VCC",
+      "red",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "imu:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PB8",
+      "imu:SCL",
+      "green",
+      []
+    ],
+    [
+      "nucleo:PB9",
+      "imu:SDA",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "r1:1",
+      "red",
+      []
+    ],
+    [
+      "r1:2",
+      "imu:SCL",
+      "green",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "r2:1",
+      "red",
+      []
+    ],
+    [
+      "r2:2",
+      "imu:SDA",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "button:1.l",
+      "red",
+      []
+    ],
+    [
+      "button:2.l",
+      "nucleo:PA1",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "limit:VCC",
+      "red",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "limit:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PB3",
+      "episodes_sd:SCK",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:PB4",
+      "episodes_sd:DO",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:PB5",
+      "episodes_sd:DI",
+      "green",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "episodes_sd:VCC",
+      "red",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "episodes_sd:GND",
+      "black",
+      []
+    ],
+    [
+      "imu:BUTTON",
+      "nucleo:PA1",
+      "gray",
+      []
+    ],
+    [
+      "imu:LIMIT",
+      "nucleo:PA0",
+      "gray",
+      []
+    ],
+    [
+      "imu:CLAMP",
+      "nucleo:PB9",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA8",
+      "imu:CS_IN",
+      "gray",
+      []
+    ],
+    [
+      "imu:CS_OUT",
+      "episodes_sd:CS",
+      "gray",
+      []
+    ],
+    [
+      "$serialMonitor:TX",
+      "imu:HOST_RX",
+      "gray",
+      []
+    ],
+    [
+      "imu:UART_TX",
+      "nucleo:PA3",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA2",
+      "imu:UART_RX",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA1",
+      "capture:D0",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA7",
+      "capture:D1",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA6",
+      "capture:D2",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA10",
+      "capture:D3",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA3",
+      "capture:D4",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA2",
+      "capture:D5",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PB0",
+      "capture:D6",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PB1",
+      "capture:D7",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "capture:GND",
+      "gray",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

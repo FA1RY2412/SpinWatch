@@ -47,3 +47,21 @@ RTOS має лише 32 Б linker slack; стеки HWM і heap наведено
 - [ЛР4: фінальний звіт](docs/lab4/ІО-32_Денис_Голуб_Лабораторна_робота_4.pdf)
 
 - ЛР4: [ELF](docs/firmware/lab4/firmware.elf) і [HEX](docs/firmware/lab4/firmware.hex) виміряної збірки, яку запускає [wokwi.toml](wokwi.toml).
+
+## ЛР5 · SpinWatch E7
+
+[Звіт (PDF)](docs/lab5/report.pdf) · [Порівняння S2](docs/metrics/lab5/S2-comparison.json) · [Результат E7](docs/metrics/lab5/S2.result.json). FR-02 та FR-09 не виконано. FR-01 і FR-13 підтверджено частково.
+
+Відкрийте `lab5-e7` як окремий проєкт Wokwi. Для демонстрації з чистою картою один раз створіть у цій папці 8-МіБ образ, якщо файла ще немає:
+
+```sh
+python3 -c "from pathlib import Path; p = Path('journal.img'); p.open('xb').truncate(8388608) if not p.exists() else None"
+```
+
+Конфігурація використовує виміряний ELF/HEX. Відтворення HEX з кореня репозиторію за допомогою ARM GCC 14.3.1:
+
+```sh
+make -C lab5-e7/firmware QPC=qpc BUILD_DIR=build BUILD_REV=SpinWatch-QP816-E7-HISTORY-CURSOR RTOS_DEFS=-DSW_JOURNAL_PROGRESS_TIMEOUT all
+```
+
+SHA-256 виміряного HEX: `84914b2e03aa809a7b8f61e93958d009d3476432ccc2abcd1289b110b79d10d1`.

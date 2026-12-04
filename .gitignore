@@ -13,3 +13,6 @@ __pycache__/
 
 # Private mutable raw SD images and local run resources
 local/
+/lab5-e7/firmware/build*/
+/lab5-e7/journal.img
+/lab5-e7/capture.vcd

@@ -1,0 +1,16 @@
+[wokwi]
+version = 1
+firmware = 'firmware.hex'
+elf = 'firmware.elf'
+vcdFile = 'capture.vcd'
+rfc2217ServerPort = 52172
+
+[[sdcard]]
+part = 'episodes_sd'
+image = 'journal.img'
+size = '8M'
+writeback = true
+
+[[chip]]
+name = "spin-fixture"
+binary = "spin-fixture.chip.wasm"
